@@ -14,4 +14,4 @@ class Landmark(Region):
         return self._name
 
     def __str__(self):
-        return f"(name: \"{self._name}\")"
+        return f"(name: \"{self._name}\")\n{self.region_string_representation()}"

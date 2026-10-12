@@ -12,9 +12,11 @@ Hello *world!*
 """)
 
 attr = Attraction("67", "fewidjscs", [(4,2), (16,2), (16,12), (10,8), (4,12)], entry_point=(4,2))
+landmark = Landmark("67", [(40,20), (50,20), (50,10), (20,20)])
 
-park = Park(attractions=[attr], landmarks=[])
+park = Park(attractions=[attr], landmarks=[landmark])
 fig = park.map()
 st.pyplot(fig)
 
 print(attr)
+print(landmark)
