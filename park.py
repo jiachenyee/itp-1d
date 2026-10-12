@@ -55,6 +55,7 @@ class Park:
     0 -> pathways
     1 -> attractions
     2 -> landmarks
+    3 -> entry points
     """
     def get_map_array(self):
         # 1. create a 2d array of zeros the size of the park (rows and columns)
@@ -68,7 +69,12 @@ class Park:
         for coord in self.get_all_coordinates(self._landmarks):
             data[coord[1]][coord[0]] = 2
 
-        # 4. return it back!
+        # 4. get entry points for attractions
+        for attraction in self._attractions:
+            point = attraction.get_entry_point()
+            data[point[1]][point[0]] = 3
+
+        # 5. return it back!
         return data
 
     """
@@ -80,7 +86,7 @@ class Park:
             "#F3EEB5", # walkways
             "#8BC053", # attractions
             "#3E62E5", # landmarks
-            "#000000", # placeholders bc im lazy
+            "#0C411A", # entry points
             "#000000", # placeholders bc im lazy
         ]
 
