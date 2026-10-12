@@ -6,19 +6,25 @@ import numpy as np
 from attraction import *
 from landmark import *
 
+# Create object Park, taking a list of Attraction and Landmark objects as parameters
 class Park:
+
+    # Initialize the Park object with a list of Attraction and Landmark objects, and optional rows and columns
     def __init__(self, attractions, landmarks, rows=67, columns=67):
         self._rows = rows
         self._columns = columns
         self._attractions = attractions
         self._landmarks = landmarks
 
+    # Getters for the list of Attraction objects
     def get_attractions(self):
         return self._attractions
     
+    # Getters for the list of Landmark objects
     def get_landmarks(self):
         return self._landmarks
 
+    # Getters for all coordinates of the Attraction and Landmark objects in the Park object
     """
     retrieves all the coordinates for both attractions and landmarks
     """
@@ -30,13 +36,15 @@ class Park:
     """
     def get_all_coordinates(self, regions):
         region_coordinates = []
+
+        # Loop through each region in the list of regions and fill the coordinates of the region
         for region in regions:
             region_coordinates += region.fill()
 
         return region_coordinates
 
     """
-    returns a numpy 2d array
+    returns a numpy 2d array of the park's layout
     [
         [0, 1, 2, 0]
         [1, 1, 2, 2]
@@ -64,7 +72,7 @@ class Park:
         return data
 
     """
-    generate a matplotlib graph for the map!
+    displays a map of the Park object using matplotlib
     """
     def map(self):
         # 1. define colors
