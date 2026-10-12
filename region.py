@@ -88,3 +88,28 @@ class Region:
         edges_x_values.sort()
         
         return edges_x_values
+
+    def region_string_representation(self, entry_point=None):
+        coordinates = self.fill()
+        all_x_values = list(map(lambda coord: coord[0], coordinates))
+        all_y_values = list(map(lambda coord: coord[1], coordinates))
+
+        max_x = max(all_x_values)
+        min_x = min(all_x_values)
+        max_y = max(all_y_values)
+        min_y = min(all_y_values)
+
+        columns = max_x - min_x
+        rows = max_y - min_y
+
+        grid = [[" " for _ in range(columns + 1)] for _ in range(rows + 1)]
+        
+        for x, y in coordinates:
+            grid[y - min_y][x - min_x] = "#"
+
+        if entry_point != None:
+            grid[entry_point[1] - min_y][entry_point[0] - min_x] = "*"
+
+        grid.reverse()
+
+        return "\n".join("".join(row) for row in grid)

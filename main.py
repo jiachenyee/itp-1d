@@ -11,7 +11,10 @@ st.write("""
 Hello *world!*
 """)
 
-park = Park(attractions=[Attraction("67", "fewidjscs", [(4,2), (16,2), (16,12), (10,8), (4,12)])], landmarks=[])
+attr = Attraction("67", "fewidjscs", [(4,2), (16,2), (16,12), (10,8), (4,12)], entry_point=(4,2))
+
+park = Park(attractions=[attr], landmarks=[])
 fig = park.map()
 st.pyplot(fig)
 
+print(attr)
