@@ -13,8 +13,5 @@ class Landmark(Region):
     def get_name(self):
         return self._name
 
-    def get_description(self):
-        return self._description
-
     def __str__(self):
-        return f"(name: \"{self._name}\", description: \"{self._description}\")"
+        return f"(name: \"{self._name}\")"
