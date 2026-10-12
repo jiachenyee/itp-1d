@@ -89,11 +89,19 @@ class Region:
         
         return edges_x_values
 
+    """
+    create a nice string representation of the region
+    # -> filled areas
+    * -> entry point (optional)
+    """
     def region_string_representation(self, entry_point=None):
+        # 1. get all coordinates from the fill function
         coordinates = self.fill()
+
         all_x_values = list(map(lambda coord: coord[0], coordinates))
         all_y_values = list(map(lambda coord: coord[1], coordinates))
 
+        # 2. get max x, max y, min x, min y to create the bounds of the string render
         max_x = max(all_x_values)
         min_x = min(all_x_values)
         max_y = max(all_y_values)
@@ -102,14 +110,19 @@ class Region:
         columns = max_x - min_x
         rows = max_y - min_y
 
+        # 3. create a grid of spaces of column x rows
         grid = [[" " for _ in range(columns + 1)] for _ in range(rows + 1)]
-        
+
+        # 4. iterate through all the coordinates and the index to "#"
         for x, y in coordinates:
             grid[y - min_y][x - min_x] = "#"
 
+        # 5. if an entry point exists, set it to "*"
         if entry_point != None:
             grid[entry_point[1] - min_y][entry_point[0] - min_x] = "*"
 
+        # 6. reverse the grid because the origin is at the bottom
         grid.reverse()
 
+        # 7. join the 2d array up with new lines (for the rows) and empty string for the columns
         return "\n".join("".join(row) for row in grid)
