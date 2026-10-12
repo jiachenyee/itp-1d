@@ -17,21 +17,31 @@ class Park:
     def get_landmarks(self):
         return self._landmarks
 
+    def get_all_coordinates(self, regions):
+        region_coordinates = []
+        for region in regions:
+            region_coordinates += region.fill()
+
+        return region_coordinates
+
     def map(self):
         data = np.zeros((self._rows, self._columns), dtype=int)
 
-        coords = self._attractions[0].flood_fill()
-        for coord in coords:
-            data[coord[0]][coord[1]] = 2
+        coords = self.get_all_coordinates(self._attractions)
 
-        fig, ax = plt.subplots(figsize=(14, 9))
+        for coord in coords:
+            # NUMPY ARRAYS ARE (y, x) NOT (x, y) 
+            data[coord[1]][coord[0]] = 1
+
+        fig, ax = plt.subplots(figsize=(10, 10))
 
         ax.imshow(
             data,
             cmap="RdYlBu_r",
             vmin=0,
             vmax=4,
-            interpolation="nearest"
+            interpolation="nearest",
+            origin="lower"
         )
 
         ax.grid(
