@@ -12,10 +12,14 @@ st.write("""
 Hello *world!*
 """)
 
-# Displays a map of the park with attractions and landmarks
-park = Park(attractions=[Attraction("67", "fewidjscs", [(4,2), (16,2), (16,12), (10,8), (4,12)])], landmarks=[])
+# Defines attr as an Attraction object with a name, description, perimeter coordinates, and entry point
+attr = Attraction("67", "fewidjscs", [(4,2), (16,2), (16,12), (10,8), (4,12)], entry_point=(4,2))
 
-# Displays the map of the park using matplotlib and streamlit
+# Creates a Park object with a list of Attraction objects and list of Landmark objects
+park = Park(attractions=[attr], landmarks=[])
+
+# Displays a map of the Park object using matplotlib and streamlit
 fig = park.map()
 st.pyplot(fig)
 
+print(attr)
