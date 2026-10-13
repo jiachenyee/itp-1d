@@ -1,0 +1,92 @@
+{
+    "attractions": [
+        {
+            "name": "Perry's Playroom",
+            "emoji": "🧸",
+            "description": "sample text description long long description",
+            "region_polygon_vertices": [{"x": 1, "y": 10}, {"x": 0, "y": 9}, {"x": 0, "y": 8}, {"x": 4, "y": 4}, {"x": 4, "y": 1}, {"x": 5, "y": 0}, {"x": 13, "y": 0}, {"x": 14, "y": 1}, {"x": 14, "y": 3}, {"x": 19, "y": 8}, {"x": 19, "y": 9}, {"x": 18, "y": 10}, {"x": 17, "y": 10}, {"x": 14, "y": 7}, {"x": 13, "y": 7}, {"x": 12, "y": 6}, {"x": 7, "y": 6}, {"x": 6, "y": 7}, {"x": 5, "y": 7}, {"x": 2, "y": 10}],
+            "entry_point": {"x": 17, "y": 6},
+            "coordinate_space_origin": {"x": 18, "y": 55}
+        },
+        {
+            "name": "Felix's Favorite Flower",
+            "emoji": "🌸",
+            "description": "sample text description long long description",
+            "region_polygon_vertices": [{"x": 3, "y": 14}, {"x": 1, "y": 12}, {"x": 1, "y": 7}, {"x": 0, "y": 6}, {"x": 0, "y": 2}, {"x": 1, "y": 1}, {"x": 2, "y": 1}, {"x": 3, "y": 0}, {"x": 5, "y": 0}, {"x": 7, "y": 2}, {"x": 7, "y": 5}, {"x": 6, "y": 6}, {"x": 6, "y": 7}, {"x": 7, "y": 8}, {"x": 7, "y": 9}, {"x": 8, "y": 10}, {"x": 8, "y": 12}, {"x": 7, "y": 13}, {"x": 6, "y": 13}, {"x": 5, "y": 14}],
+            "entry_point": {"x": 1, "y": 11},
+            "coordinate_space_origin": {"x": 0, "y": 50}
+        },
+        {
+            "name": "Norman's Neverland",
+            "emoji": "🏝️",
+            "description": "sample text description long long description",
+            "region_polygon_vertices": [{"x": 7, "y": 10}, {"x": 6, "y": 9}, {"x": 1, "y": 9}, {"x": 0, "y": 8}, {"x": 0, "y": 3}, {"x": 1, "y": 2}, {"x": 2, "y": 2}, {"x": 4, "y": 0}, {"x": 6, "y": 0}, {"x": 11, "y": 5}, {"x": 11, "y": 8}, {"x": 9, "y": 10}],
+            "entry_point": {"x": 10, "y": 4},
+            "coordinate_space_origin": {"x": 50, "y": 49}
+        },
+        {
+            "name": "Shijie's Studio",
+            "emoji": "🎨",
+            "description": "sample text description long long description",
+            "region_polygon_vertices": [{"x": 7, "y": 16}, {"x": 5, "y": 14}, {"x": 5, "y": 13}, {"x": 4, "y": 12}, {"x": 4, "y": 11}, {"x": 3, "y": 10}, {"x": 3, "y": 6}, {"x": 2, "y": 5}, {"x": 2, "y": 4}, {"x": 0, "y": 2}, {"x": 0, "y": 1}, {"x": 1, "y": 0}, {"x": 4, "y": 0}, {"x": 5, "y": 1}, {"x": 6, "y": 1}, {"x": 7, "y": 2}, {"x": 7, "y": 5}, {"x": 8, "y": 6}, {"x": 8, "y": 7}, {"x": 7, "y": 8}, {"x": 7, "y": 10}, {"x": 10, "y": 13}, {"x": 10, "y": 15}, {"x": 9, "y": 16}],
+            "entry_point": {"x": 0, "y": 2},
+            "coordinate_space_origin": {"x": 36, "y": 48}
+        },
+        {
+            "name": "Bernie's Ballroom",
+            "emoji": "💃",
+            "description": "sample text description long long description",
+            "region_polygon_vertices": [{"x": 4, "y": 18}, {"x": 0, "y": 14}, {"x": 0, "y": 13}, {"x": 1, "y": 12}, {"x": 1, "y": 1}, {"x": 2, "y": 0}, {"x": 3, "y": 0}, {"x": 5, "y": 2}, {"x": 5, "y": 5}, {"x": 7, "y": 7}, {"x": 7, "y": 9}, {"x": 6, "y": 10}, {"x": 6, "y": 11}, {"x": 5, "y": 12}, {"x": 5, "y": 14}, {"x": 7, "y": 16}, {"x": 7, "y": 17}, {"x": 6, "y": 18}],
+            "entry_point": {"x": 1, "y": 11},
+            "coordinate_space_origin": {"x": 12, "y": 37}
+        },
+        {
+            "name": "Chee Liong's Chilling Chamber",
+            "emoji": "❄️",
+            "description": "sample text description long long description",
+            "region_polygon_vertices": [{"x": 2, "y": 7}, {"x": 1, "y": 6}, {"x": 1, "y": 5}, {"x": 0, "y": 4}, {"x": 0, "y": 3}, {"x": 3, "y": 0}, {"x": 6, "y": 0}, {"x": 7, "y": 1}, {"x": 12, "y": 1}, {"x": 14, "y": 3}, {"x": 14, "y": 6}, {"x": 13, "y": 7}, {"x": 11, "y": 7}, {"x": 10, "y": 6}, {"x": 7, "y": 6}, {"x": 6, "y": 7}],
+            "entry_point": {"x": 8, "y": 1},
+            "coordinate_space_origin": {"x": 20, "y": 30}
+        },
+        {
+            "name": "Gordon's Gameroom",
+            "emoji": "🎮",
+            "description": "sample text description long long description",
+            "region_polygon_vertices": [{"x": 6, "y": 13}, {"x": 0, "y": 7}, {"x": 0, "y": 6}, {"x": 3, "y": 3}, {"x": 3, "y": 1}, {"x": 4, "y": 0}, {"x": 6, "y": 0}, {"x": 7, "y": 1}, {"x": 11, "y": 1}, {"x": 12, "y": 2}, {"x": 12, "y": 5}, {"x": 13, "y": 6}, {"x": 13, "y": 9}, {"x": 12, "y": 10}, {"x": 10, "y": 10}, {"x": 7, "y": 13}],
+            "entry_point": {"x": 12, "y": 5},
+            "coordinate_space_origin": {"x": 42, "y": 26}
+        },
+        {
+            "name": "Evelyn's Escape Room",
+            "emoji": "🗝️",
+            "description": "sample text description long long description",
+            "region_polygon_vertices": [{"x": 4, "y": 12}, {"x": 3, "y": 11}, {"x": 1, "y": 11}, {"x": 0, "y": 10}, {"x": 0, "y": 8}, {"x": 1, "y": 7}, {"x": 6, "y": 7}, {"x": 9, "y": 4}, {"x": 9, "y": 3}, {"x": 12, "y": 0}, {"x": 13, "y": 0}, {"x": 14, "y": 1}, {"x": 14, "y": 3}, {"x": 13, "y": 4}, {"x": 13, "y": 8}, {"x": 11, "y": 10}, {"x": 8, "y": 10}, {"x": 6, "y": 12}],
+            "entry_point": {"x": 12, "y": 9},
+            "coordinate_space_origin": {"x": 2, "y": 20}
+        },
+        {
+            "name": "Eng Ying's Emporium",
+            "emoji": "🛍️",
+            "description": "sample text description long long description",
+            "region_polygon_vertices": [{"x": 6, "y": 12}, {"x": 5, "y": 11}, {"x": 4, "y": 11}, {"x": 3, "y": 10}, {"x": 1, "y": 10}, {"x": 0, "y": 9}, {"x": 0, "y": 7}, {"x": 1, "y": 6}, {"x": 1, "y": 4}, {"x": 0, "y": 3}, {"x": 0, "y": 2}, {"x": 1, "y": 1}, {"x": 5, "y": 1}, {"x": 6, "y": 0}, {"x": 9, "y": 0}, {"x": 10, "y": 1}, {"x": 10, "y": 3}, {"x": 13, "y": 6}, {"x": 13, "y": 7}, {"x": 8, "y": 12}],
+            "entry_point": {"x": 7, "y": 0},
+            "coordinate_space_origin": {"x": 0, "y": 5}
+        },
+        {
+            "name": "Daniel's Dojo",
+            "emoji": "🥋",
+            "description": "sample text description long long description",
+            "region_polygon_vertices": [{"x": 2, "y": 19}, {"x": 1, "y": 18}, {"x": 1, "y": 17}, {"x": 2, "y": 16}, {"x": 2, "y": 15}, {"x": 0, "y": 13}, {"x": 0, "y": 11}, {"x": 2, "y": 11}, {"x": 4, "y": 9}, {"x": 6, "y": 9}, {"x": 8, "y": 7}, {"x": 8, "y": 6}, {"x": 9, "y": 5}, {"x": 9, "y": 3}, {"x": 8, "y": 2}, {"x": 8, "y": 1}, {"x": 9, "y": 0}, {"x": 11, "y": 0}, {"x": 12, "y": 1}, {"x": 12, "y": 3}, {"x": 13, "y": 4}, {"x": 13, "y": 5}, {"x": 11, "y": 7}, {"x": 11, "y": 8}, {"x": 9, "y": 10}, {"x": 9, "y": 14}, {"x": 8, "y": 15}, {"x": 7, "y": 15}, {"x": 5, "y": 17}, {"x": 5, "y": 18}, {"x": 4, "y": 19}],
+            "entry_point": {"x": 3, "y": 19},
+            "coordinate_space_origin": {"x": 30, "y": 4}
+        },
+        {
+            "name": "Shawndy's Sanctuary",
+            "emoji": "🌿",
+            "description": "sample text description long long description",
+            "region_polygon_vertices": [{"x": 2, "y": 11}, {"x": 1, "y": 10}, {"x": 1, "y": 7}, {"x": 0, "y": 6}, {"x": 0, "y": 2}, {"x": 2, "y": 0}, {"x": 5, "y": 0}, {"x": 6, "y": 1}, {"x": 8, "y": 1}, {"x": 11, "y": 4}, {"x": 11, "y": 6}, {"x": 8, "y": 9}, {"x": 7, "y": 9}, {"x": 5, "y": 11}],
+            "entry_point": {"x": 0, "y": 6},
+            "coordinate_space_origin": {"x": 50, "y": 4}
+        }
+    ]
+}

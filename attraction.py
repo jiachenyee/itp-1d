@@ -13,6 +13,18 @@ class Attraction(Region):
         self._description = description
         self._entry_point = entry_point
 
+    @staticmethod
+    def from_json(json):
+        name = json["name"]
+        emoji = json["emoji"]
+        description = json["description"]
+        region_polygon_vertices = [(point["x"], point["y"]) for point in json["region_polygon_vertices"]]
+        entry_point = (json["entry_point"]["x"], json["entry_point"]["y"])
+        coordinate_space_origin = (json["coordinate_space_origin"]["x"], json["coordinate_space_origin"]["y"])
+
+        return Attraction(name, emoji, description, region_polygon_vertices, entry_point, coordinate_space_origin)
+
+
     # Getters for the name of the Attraction object
     def get_name(self):
         return self._name
