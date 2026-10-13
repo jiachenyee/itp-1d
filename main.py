@@ -37,7 +37,7 @@ attr = Attraction(name="67",
 landmark = Landmark("67", [(40,20), (50,20), (50,10), (20,20)])
 
 park = Park(attractions=[attr], landmarks=[landmark])
-fig = park.map()
+fig = park.get_map()
 st.pyplot(fig)
 
 print(attr)

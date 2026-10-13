@@ -80,7 +80,7 @@ class Park:
     """
     displays a map of the Park object using matplotlib
     """
-    def map(self):
+    def get_map(self):
         # 1. define colors
         colors = [
             "#F3EEB5", # walkways
