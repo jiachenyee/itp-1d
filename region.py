@@ -1,19 +1,20 @@
 class Region:
-    def __init__(self, perimeter_coordinates):
-        if not self._validate_perimeter_coordinates(perimeter_coordinates):
+    def __init__(self, region_polygon_vertices, coordinate_space_origin=(0, 0)):
+        if not self._validate_region_polygon_vertices(region_polygon_vertices):
             raise TypeError("Invalid perimeter_coordinates")
 
-        self._perimeter_coordinates = perimeter_coordinates
+        self._region_polygon_vertices = region_polygon_vertices
+        self._coordinate_space_origin = coordinate_space_origin
 
-    def _validate_perimeter_coordinates(self, perimeter_coordinates):
-        return type(perimeter_coordinates) == list and sum([1 if type(i) == tuple and len(i) == 2 and type(i[0]) == int and type(i[1]) == int else 0 for i in perimeter_coordinates]) == len(perimeter_coordinates)
+    def _validate_region_polygon_vertices(self, region_polygon_vertices):
+        return type(region_polygon_vertices) == list and sum([1 if type(i) == tuple and len(i) == 2 and type(i[0]) == int and type(i[1]) == int else 0 for i in region_polygon_vertices]) == len(region_polygon_vertices)
 
     """
     in order to fill, we run a scan line down each row and check.
     """
     def fill(self):
         # 1. get bounds of scan line by retrieving the min y and min x values
-        all_perimeter_coordinate_y_values = list(map(lambda coord: coord[1], self._perimeter_coordinates))
+        all_perimeter_coordinate_y_values = list(map(lambda coord: coord[1], self._region_polygon_vertices))
 
         min_y = min(all_perimeter_coordinate_y_values)
         max_y = max(all_perimeter_coordinate_y_values)
@@ -23,7 +24,7 @@ class Region:
         # 2. run the scan line down each row
         for y in range(min_y, max_y):
             # 3. find all x values that intersect an edge
-            #    an edge is created by two vertices in self._perimeter_coordinates
+            #    an edge is created by two vertices in self._region_polygon_vertices
             edges_x_values = self._get_points_with_intersection(y)
 
             # 4. if the edges is an odd number, something has gone horribly wrong
@@ -59,14 +60,14 @@ class Region:
         edges_x_values = []
 
         # 2. iterate through all possible edges -- including the edge from the last point to the first point
-        for i in range(len(self._perimeter_coordinates)):
+        for i in range(len(self._region_polygon_vertices)):
             # 3. get (x1, y1), (y1, y2) for the edge
-            if i == len(self._perimeter_coordinates) - 1:
-                x1, y1 = self._perimeter_coordinates[i] 
-                x2, y2 = self._perimeter_coordinates[0]
+            if i == len(self._region_polygon_vertices) - 1:
+                x1, y1 = self._region_polygon_vertices[i] 
+                x2, y2 = self._region_polygon_vertices[0]
             else:
-                x1, y1 = self._perimeter_coordinates[i] 
-                x2, y2 = self._perimeter_coordinates[i+1]
+                x1, y1 = self._region_polygon_vertices[i] 
+                x2, y2 = self._region_polygon_vertices[i+1]
 
             # 4. get the y axis range of the edge
             min_y = min(y1, y2)
