@@ -124,3 +124,12 @@ class Region:
 
         # 7. join the 2d array up with new lines (for the rows) and empty string for the columns
         return "\n".join("".join(row) for row in grid) + f"\n{self._coordinate_space_origin}"
+
+    def get_center(self):
+        all_vertices_x_values = list(map(lambda coord: coord[0], self._region_polygon_vertices))
+        all_vertices_y_values = list(map(lambda coord: coord[1], self._region_polygon_vertices))
+
+        average_x = sum(all_vertices_x_values) / len(self._region_polygon_vertices)
+        average_y = sum(all_vertices_y_values) / len(self._region_polygon_vertices)
+
+        return (average_x + self._coordinate_space_origin[0], average_y + self._coordinate_space_origin[1])

@@ -53,7 +53,7 @@ class Park:
     ]
     
     0 -> pathways
-    1 -> attractions
+    100-200 -> attractions
     2 -> landmarks
     3 -> entry points
     """
@@ -62,12 +62,14 @@ class Park:
         data = np.zeros((self._rows, self._columns), dtype=int)
 
         # 2. for all the attractions, set the value at its coordinates to 1
-        for coord in self.get_all_coordinates(self._attractions):
-            data[coord[1]][coord[0]] = 1
+        for (index, attraction) in enumerate(self._attractions):
+            attraction_coordinates = attraction.fill()
+            for coord in attraction_coordinates:
+                data[coord[1]][coord[0]] = 100 + index
 
         # 3. repeat for landmarks
         for coord in self.get_all_coordinates(self._landmarks):
-            data[coord[1]][coord[0]] = 2
+            data[coord[1]][coord[0]] = 1
 
         # 4. get entry points for attractions
         for attraction in self._attractions:
@@ -77,22 +79,27 @@ class Park:
         # 5. return it back!
         return data
 
+    def generate_colors(self):
+        walkways = "#C7E9B0"
+        landmarks = "#3E62E5"
+        black = "#000000"
+        attractions = list(map(lambda x: x.get_color(), self._attractions))
+        all_colors = [walkways, landmarks, black] + attractions
+
+        boundaries = [-0.5, 0.5, 1.5] + [99.5 + i for i in range(len(attractions) + 1)]
+
+        return (all_colors, boundaries)
+
     """
     displays a map of the Park object using matplotlib
     """
     def get_map(self):
         # 1. define colors
-        colors = [
-            "#F3EEB5", # walkways
-            "#8BC053", # attractions
-            "#3E62E5", # landmarks
-            "#0C411A", # entry points
-            "#000000", # placeholders bc im lazy
-        ]
+        colors, boundary = self.generate_colors()
 
         # 3. define the boundaries -- this just helps with the color rendering
         boundary_norm = BoundaryNorm(
-            boundaries=[-0.5, 0.5, 1.5, 2.5, 3.5, 4.5],
+            boundaries=boundary,
             ncolors=len(colors)
         )
 
@@ -110,6 +117,16 @@ class Park:
             interpolation="nearest",
             origin="lower"
         )
+
+        for attraction in self._attractions:
+            center = attraction.get_center()
+            ax.text(center[0], center[1], 
+                    attraction.get_name(),
+                    fontsize=12,
+                    color="black",
+                    ha="center",
+                    va="center")
+            
 
         # 7. remove the axis / annotations there so it looks like a cohesive map
         ax.axis("off")
