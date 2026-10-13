@@ -22,6 +22,8 @@ class App:
         return Park(attractions=attractions, landmarks=[])
 
     def __init__(self):
+        self._selected_attraction = None
+
         # Displays a title and a message
         st.write("""
         # pratik's fabulous theme park!
