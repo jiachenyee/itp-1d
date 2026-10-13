@@ -22,12 +22,26 @@ class App:
         return Park(attractions=attractions, landmarks=[])
 
     def __init__(self):
-        self._selected_attraction = None
-
+        st.html("""
+        <style>
+        .stTextInput > label {
+            display: none;
+        }
+    
+        .stButton > button {
+            justify-content: flex-start;
+            text-align: left;
+        }
+        .stButton > button > div {
+            justify-content: flex-start;
+            text-align: left;
+        }
+        </style>
+        """)
         # Displays a title and a message
         st.write("""
-        # pratik's fabulous theme park!
-        find your way around!
+        # emotional rollercoaster
+        navigate around the ups and downs!!!!!
         """)
 
         map_column, sidebar_column = st.columns([0.7, 0.3])
@@ -42,16 +56,93 @@ class App:
 
         with sidebar_column:
             search_query = st.text_input("Search", type='search', label_visibility="hidden", live=True)
-            st.markdown("""
-            <style>
-            .stButton > button {
-                justify-content: flex-start;
-                text-align: left;
-            }
-            </style>
-            """, unsafe_allow_html=True)
-            with st.container(height=400):
-                for attraction in self._park.get_attractions():
-                    st.button(attraction.get_name(), type="tertiary", icon=attraction.get_emoji())
+
+            search_results = self.filtered_attractions(search_query)
+
+            selected_attraction = self.get_selected_attraction()
+
+            total_height = 422.0
+            with st.container(height=int(total_height * (1 if selected_attraction == None else 0.3)),
+                              gap="xxsmall"):
+                if len(search_results) == 0:
+                    st.write(f"🔍\n\n**no results for \"{search_query}\"**\n\ncheck the spelling or try a new search.")
+                for attraction in search_results:
+                    self._create_attraction_button(attraction)
+
+            if selected_attraction != None:
+                with st.container(height=int(total_height * 0.7), gap="xxsmall"):
+                    st.write(f"""
+                    **{selected_attraction.get_name()}**
+
+                    {selected_attraction.get_description()}
+                    """)
+
+                    st.button("navigate", icon="🧭")
+
+    def _create_attraction_button(self, attraction: Attraction):
+        # 1. Create a key to reference the button via CSS
+        key = f"attraction_{attraction.key()}"
+
+        # 2. Retrieve the color for the attraction; assigned to a variable because we're going to need this a lot.
+        color = attraction.get_color()
+
+        # 3. Create CSS style
+        #    Hide background color if it is not the currently selected attraction, otherwise, use the attraction's color
+        st.html(f"""
+        <style>
+            .st-key-{key} button {{
+                background-color: {color if self.get_selected_attraction() == attraction else "#00000000"};
+                color: #222222;
+                border: none;
+            }}
+            .st-key-{key} button:hover {{
+                background-color: {color}67;
+                color: black;
+                border-color: {color};
+                filter: brightness(1.1);
+            }}
+        </style>
+        """)
+
+        # 4. Create the button!
+        st.button(attraction.get_name(),
+                  type="primary", 
+                  icon=attraction.get_emoji(), 
+                  use_container_width=True, 
+                  on_click=self.set_selected_attraction, 
+                  args=(attraction,True,), key=key)
+
+    def get_selected_attraction(self):
+        """
+        Getter for selected_attraction where it retrieves from `st.session_state`.
+
+        Returns:
+            Attraction: An attraction, if available. If not, None.
+        """
+        try:
+            return st.session_state["selected_attraction"]
+        except KeyError:
+            return None
+
+    def set_selected_attraction(self, attraction, toggles: bool = False):
+        """
+        Setter for selected_attraction where it assigns into the `st.session_state`.
+        """
+        if self.get_selected_attraction() == attraction and toggles:
+            st.session_state.selected_attraction = None
+        else:
+            st.session_state.selected_attraction = attraction
+
+    def filtered_attractions(self, search_query: str):
+        if search_query == "":
+            return self._park._attractions
+        
+        attractions = []
+        for attraction in self._park._attractions:
+            if attraction.case_insensitive_contains(search_query):
+                attractions.append(attraction)
+        
+        return attractions
+
 
 App()
