@@ -2,16 +2,15 @@ from region import Region
 
 # Create object Attraction, taking a Region as parameter
 class Attraction(Region):
-    def __init__(self, name, description, perimeter_coordinates, entry_point):
-        # Initialize the Attraction object with a name, description, perimeter coordinates, and entry point
-        super().__init__(perimeter_coordinates)
+    def __init__(self, name, description, region_polygon_vertices, entry_point, coordinate_space_origin=(0, 0)):
+        # Initialize the Attraction object with a name, description, region_polygon_vertices, and entry point
+        super().__init__(region_polygon_vertices=region_polygon_vertices, coordinate_space_origin=coordinate_space_origin)
         if not(type(name) == str and type(description) == str and type(entry_point) == tuple and len(entry_point) == 2 and type(entry_point[0]) == int and type(entry_point[1]) == int):
             raise TypeError("`name` and `description` needs to be a string, `entry_point` is a tuple with (x, y)")
         
         self._name = name
         self._description = description
         self._entry_point = entry_point
-        self._perimeter_coordinates = perimeter_coordinates
 
     # Getters for the name of the Attraction object
     def get_name(self):
@@ -23,7 +22,7 @@ class Attraction(Region):
     
     # Getters for the entry point of the Attraction object
     def get_entry_point(self):
-        return self._entry_point
+        return (self._entry_point[0] + self._coordinate_space_origin[0], self._entry_point[1] + self._coordinate_space_origin[1])
 
     # Getters for name and description of the Attraction object in certain format
     def __str__(self):
