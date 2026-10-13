@@ -1,4 +1,6 @@
 import matplotlib.pyplot as plt
+from matplotlib.colors import ListedColormap, BoundaryNorm
+
 import numpy as np
 
 from attraction import *
@@ -23,6 +25,15 @@ class Park:
         return self._landmarks
 
     # Getters for all coordinates of the Attraction and Landmark objects in the Park object
+    """
+    retrieves all the coordinates for both attractions and landmarks
+    """
+    def get_all_coordinates(self):
+        return self.get_all_coordinates(self._attractions) + self.get_all_coordinates(self._landmarks)
+
+    """
+    retrieves all the coordinates for either attractions or landmarks
+    """
     def get_all_coordinates(self, regions):
         region_coordinates = []
 
@@ -50,11 +61,8 @@ class Park:
         # 1. create a 2d array of zeros the size of the park (rows and columns)
         data = np.zeros((self._rows, self._columns), dtype=int)
 
-        # Get all coordinates of the Attraction objects in the Park object and fill the numpy array with 1s at those coordinates
-        coords = self.get_all_coordinates(self._attractions)
-
-        for coord in coords:
-            # NUMPY ARRAYS ARE (y, x) NOT (x, y) 
+        # 2. for all the attractions, set the value at its coordinates to 1
+        for coord in self.get_all_coordinates(self._attractions):
             data[coord[1]][coord[0]] = 1
 
         # 3. repeat for landmarks
@@ -94,22 +102,19 @@ class Park:
         # 5. create a plot where each cell's size is 10x10
         fig, ax = plt.subplots(figsize=(10, 10))
 
+        # 6. make the graph with the data, color map, boundary, and origin set to bottom left
         ax.imshow(
             data,
-            cmap="RdYlBu_r",
-            vmin=0,
-            vmax=4,
+            cmap=ListedColormap(colors),
+            norm=boundary_norm,
             interpolation="nearest",
             origin="lower"
         )
 
-        ax.grid(
-            which="minor",
-            color="white",
-            linewidth=0.5
-        )
+        # 7. remove the axis / annotations there so it looks like a cohesive map
         ax.axis("off")
-        
+
+        # 8. close it and return it!
         plt.close(fig)
 
         return fig
