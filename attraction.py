@@ -20,6 +20,10 @@ class Attraction(Region):
     # Getters for the description of the Attraction object
     def get_description(self):
         return self._description
+    
+    # Getters for the entry point of the Attraction object
+    def get_entry_point(self):
+        return self._entry_point
 
     # Getters for name and description of the Attraction object in certain format
     def __str__(self):
