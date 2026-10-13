@@ -14,10 +14,12 @@ class Region:
     """
     def fill(self):
         # 1. get bounds of scan line by retrieving the min y and min x values
-        all_perimeter_coordinate_y_values = list(map(lambda coord: coord[1], self._region_polygon_vertices))
+        all_vertices_y_values = list(map(lambda coord: coord[1], self._region_polygon_vertices))
 
-        min_y = min(all_perimeter_coordinate_y_values)
-        max_y = max(all_perimeter_coordinate_y_values)
+        min_y = min(all_vertices_y_values)
+        max_y = max(all_vertices_y_values)
+
+        coord_space_origin_x, coord_space_origin_y = self._coordinate_space_origin
 
         all_coordinates = []
 
@@ -48,7 +50,7 @@ class Region:
                 # 6. create the coordinates for all the integer 
                 #    coordinates between x_start and x_end
                 for x in range(x_start, x_end + 1):
-                    all_coordinates.append((x, y))
+                    all_coordinates.append((x + coord_space_origin_x, y + coord_space_origin_y))
 
         return all_coordinates
 
@@ -102,28 +104,23 @@ class Region:
         all_x_values = list(map(lambda coord: coord[0], coordinates))
         all_y_values = list(map(lambda coord: coord[1], coordinates))
 
-        # 2. get max x, max y, min x, min y to create the bounds of the string render
+        # 2. get max x, max y to create the bounds of the string render
         max_x = max(all_x_values)
-        min_x = min(all_x_values)
         max_y = max(all_y_values)
-        min_y = min(all_y_values)
-
-        columns = max_x - min_x
-        rows = max_y - min_y
 
         # 3. create a grid of spaces of column x rows
-        grid = [[" " for _ in range(columns + 1)] for _ in range(rows + 1)]
+        grid = [[" " for _ in range(max_x + 1)] for _ in range(max_y + 1)]
 
         # 4. iterate through all the coordinates and the index to "#"
         for x, y in coordinates:
-            grid[y - min_y][x - min_x] = "#"
+            grid[y][x] = "#"
 
         # 5. if an entry point exists, set it to "*"
         if entry_point != None:
-            grid[entry_point[1] - min_y][entry_point[0] - min_x] = "*"
+            grid[entry_point[1]][entry_point[0]] = "*"
 
         # 6. reverse the grid because the origin is at the bottom
         grid.reverse()
 
         # 7. join the 2d array up with new lines (for the rows) and empty string for the columns
-        return "\n".join("".join(row) for row in grid)
+        return "\n".join("".join(row) for row in grid) + f"\n{self._coordinate_space_origin}"

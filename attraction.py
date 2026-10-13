@@ -22,7 +22,7 @@ class Attraction(Region):
     
     # Getters for the entry point of the Attraction object
     def get_entry_point(self):
-        return self._entry_point
+        return (self._entry_point[0] + self._coordinate_space_origin[0], self._entry_point[1] + self._coordinate_space_origin[1])
 
     # Getters for name and description of the Attraction object in certain format
     def __str__(self):

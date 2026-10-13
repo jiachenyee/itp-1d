@@ -4,8 +4,8 @@ from region import Region
 class Landmark(Region):
 
     # Initialize the Landmark object with a name and perimeter coordinates
-    def __init__(self, name, perimeter_coordinates):
-        super().__init__(perimeter_coordinates)
+    def __init__(self, name, perimeter_coordinates, coordinate_space_origin=(0, 0)):
+        super().__init__(perimeter_coordinates, coordinate_space_origin)
 
         # Validate the input type for name
         if not(type(name) == str):
