@@ -135,20 +135,58 @@ class App:
         return attractions
 
     def _create_arrow_keys(self):
+        is_wasd_enabled = st.toggle("Enable WASD navigation (over arrow keys)", value=False)
         with st.container(horizontal=True, gap="small"):
-            st.button("↖", width=40, key="arrow_key_northwest", on_click=self._park.user_step, args=("northwest",))
-            st.button("↑", width=40, key="arrow_key_north", on_click=self._park.user_step, args=("north",))
-            st.button("↗", width=40, key="arrow_key_northeast", on_click=self._park.user_step, args=("northeast",))
+            st.button("↖", 
+                      width=40, 
+                      key="arrow_key_northwest", 
+                      on_click=self._park.user_step, 
+                      args=("northwest",))
+            st.button("↑",
+                      width=40, 
+                      key="arrow_key_north", 
+                      on_click=self._park.user_step, 
+                      args=("north",), 
+                      shortcut="W" if is_wasd_enabled else "ArrowUp")
+            st.button("↗", 
+                      width=40, 
+                      key="arrow_key_northeast", 
+                      on_click=self._park.user_step, 
+                      args=("northeast",))
         with st.container(horizontal=True, gap="small"):
-            st.button("←", width=40, key="arrow_key_west", on_click=self._park.user_step, args=("west",))
-            st.button("", width=40, key="arrow_key_center", disabled=True)
-            st.button("→", width=40, key="arrow_key_east", on_click=self._park.user_step, args=("east",))
+            st.button("←", 
+                      width=40, 
+                      key="arrow_key_west", 
+                      on_click=self._park.user_step, 
+                      args=("west",), 
+                      shortcut="A" if is_wasd_enabled else "ArrowLeft")
+            st.button("", 
+                      width=40, 
+                      key="arrow_key_center", 
+                      disabled=True)
+            st.button("→", 
+                      width=40,
+                      key="arrow_key_east", 
+                      on_click=self._park.user_step, 
+                      args=("east",), 
+                      shortcut="D" if is_wasd_enabled else "ArrowRight")
         with st.container(horizontal=True, gap="small"):
-            st.button("↙", width=40, key="arrow_key_southwest", on_click=self._park.user_step, args=("southwest",))
-            st.button("↓", width=40, key="arrow_key_south", on_click=self._park.user_step, args=("south",))
-            st.button("↘", width=40, key="arrow_key_southeast", on_click=self._park.user_step, args=("southeast",))
-
-        
+            st.button("↙", 
+                      width=40, 
+                      key="arrow_key_southwest", 
+                      on_click=self._park.user_step, 
+                      args=("southwest",))
+            st.button("↓", 
+                      width=40, 
+                      key="arrow_key_south", 
+                      on_click=self._park.user_step, 
+                      args=("south",), 
+                      shortcut="S" if is_wasd_enabled else "ArrowDown")
+            st.button("↘", 
+                      width=40, 
+                      key="arrow_key_southeast", 
+                      on_click=self._park.user_step, 
+                      args=("southeast",))
 
     def inject_global_styles(self):
         st.html("""
@@ -166,6 +204,9 @@ class App:
             text-align: left;
         }
 
+        [class*="st-key-arrow_key_"] button kbd {
+            display: none !important;
+        }
         [class*="st-key-arrow_key_"] button {
             justify-content: center;
             text-align: center;
