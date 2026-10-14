@@ -98,7 +98,7 @@ class Park:
         landmarks = "#8FA1DF"
         black = "#000000"
         if selected_attraction is not None:
-            attractions = list(map(lambda x: x.get_color() if x==selected_attraction else "#000000CC", self._attractions))
+            attractions = list(map(lambda x: x.get_color() if x==selected_attraction else "#00000067", self._attractions))
         else:
             attractions = list(map(lambda x: x.get_color(), self._attractions))
         all_colors = [user_location, walkways, landmarks, black] + attractions
