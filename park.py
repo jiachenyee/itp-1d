@@ -3,8 +3,12 @@ from matplotlib.colors import ListedColormap, BoundaryNorm
 
 import numpy as np
 
+from typing import Literal
+
 from attraction import *
 from landmark import *
+
+Direction = Literal["north", "northeast", "east", "southeast", "south", "southwest", "west", "northwest"]
 
 # Create object Park, taking a list of Attraction and Landmark objects as parameters
 class Park:
@@ -15,6 +19,7 @@ class Park:
         self._columns = columns
         self._attractions = attractions
         self._landmarks = landmarks
+        self._user_position = (rows, (columns // 2))
 
     # Getters for the list of Attraction objects
     def get_attractions(self):
@@ -121,8 +126,41 @@ class Park:
         # 7. remove the axis / annotations there so it looks like a cohesive map
         ax.axis("off")
 
-        # 8. close it and return it!
-        plt.close(fig)
-
         return fig
+
+    
+    def get_user_position(self):
+        """
+        Get the current user's position
+
+        Returns:
+            tuple[int, int]: (x, y) coordinates of user's position
+        """
+        return self._user_position
+
+    def user_step(self, direction: Direction, steps: int = 1):
+        """
+        Get the current user's position
+    
+        Args:
+            direction (Direction): Direction to move.
+            steps (int): Number of steps to take in the direction.
+        """
+        translation = (0, 0)
+        match direction:
+            case "north":
+                translation = (0, 1)
+            case "south":
+                translation = (0, -1)
+            case "east":
+                translation = (1, 0)
+            case "west":
+                translation = (-1, 0)
+            case _:
+                raise ValueError("Unhandled direction")
+
+        user_x, user_y = self._user_position
+        translation_x, translation_y = translation
+        
+        self._user_position = (user_x + translation_x, user_y + translation_y)
     

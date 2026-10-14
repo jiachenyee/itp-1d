@@ -22,23 +22,8 @@ class App:
         return Park(attractions=attractions, landmarks=[])
 
     def __init__(self):
-        st.html("""
-        <style>
-        .stTextInput > label {
-            display: none;
-        }
-    
-        .stButton > button {
-            justify-content: flex-start;
-            text-align: left;
-        }
-        .stButton > button > div {
-            justify-content: flex-start;
-            text-align: left;
-        }
-        </style>
-        """)
-        # Displays a title and a message
+        self.inject_global_styles()
+        
         st.write("""
         # emotional rollercoaster
         navigate around the ups and downs!!!!!
@@ -51,6 +36,9 @@ class App:
         self._park = self.load_park()
 
         fig = self._park.get_map()
+        
+        plt.close(fig)
+
         with map_column:
             st.pyplot(fig)
 
@@ -78,6 +66,8 @@ class App:
                     """)
 
                     st.button("navigate", icon="🧭")
+
+        self._create_arrow_keys()
 
     def _create_attraction_button(self, attraction: Attraction):
         # 1. Create a key to reference the button via CSS
@@ -143,6 +133,51 @@ class App:
                 attractions.append(attraction)
         
         return attractions
+
+    def _create_arrow_keys(self):
+        # self._park.get_user_position()
+        with st.container(horizontal=True, gap="small"):
+            st.button("↖", width=40, key="arrow_key_northwest")
+            st.button("↑", width=40, key="arrow_key_north")
+            st.button("↗", width=40, key="arrow_key_northeast")
+        with st.container(horizontal=True, gap="small"):
+            st.button("←", width=40, key="arrow_key_west")
+            st.button("*", width=40, key="arrow_key_center", disabled=True)
+            st.button("→", width=40, key="arrow_key_east")
+        with st.container(horizontal=True, gap="small"):
+            st.button("↙", width=40, key="arrow_key_southwest")
+            st.button("↓", width=40, key="arrow_key_south")
+            st.button("↘", width=40, key="arrow_key_southeast")
+
+        
+
+    def inject_global_styles(self):
+        st.html("""
+        <style>
+        .stTextInput > label {
+            display: none;
+        }
+        
+        .stButton > button {
+            justify-content: flex-start;
+            text-align: left;
+        }
+        .stButton > button > div {
+            justify-content: flex-start;
+            text-align: left;
+        }
+
+        [class*="st-key-arrow_key_"] button {
+            justify-content: center;
+            text-align: center;
+        }
+
+        [class*="st-key-arrow_key_"] button > div {
+            justify-content: center;
+            text-align: center;
+        }
+        </style>
+        """)
 
 
 App()
