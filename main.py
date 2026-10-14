@@ -22,23 +22,8 @@ class App:
         return Park(attractions=attractions, landmarks=[])
 
     def __init__(self):
-        st.html("""
-        <style>
-        .stTextInput > label {
-            display: none;
-        }
-    
-        .stButton > button {
-            justify-content: flex-start;
-            text-align: left;
-        }
-        .stButton > button > div {
-            justify-content: flex-start;
-            text-align: left;
-        }
-        </style>
-        """)
-        # Displays a title and a message
+        self.inject_global_styles()
+
         st.write("""
         # emotional rollercoaster
         navigate around the ups and downs!!!!!
@@ -51,6 +36,9 @@ class App:
         self._park = self.load_park()
 
         fig = self._park.get_map()
+        
+        plt.close(fig)
+
         with map_column:
             st.pyplot(fig)
 
@@ -79,7 +67,13 @@ class App:
 
                     st.button("navigate", icon="🧭")
 
+        self._create_arrow_keys()
+
     def _create_attraction_button(self, attraction: Attraction):
+        """
+        Create each individual attraction button in the attractions list in the sidebar.
+        """
+        
         # 1. Create a key to reference the button via CSS
         key = f"attraction_{attraction.key()}"
 
@@ -114,7 +108,9 @@ class App:
 
     def get_selected_attraction(self):
         """
-        Getter for selected_attraction where it retrieves from `st.session_state`.
+        Get the selected_attraction
+        
+        Retrieves from `st.session_state`.
 
         Returns:
             Attraction: An attraction, if available. If not, None.
@@ -126,7 +122,13 @@ class App:
 
     def set_selected_attraction(self, attraction, toggles: bool = False):
         """
-        Setter for selected_attraction where it assigns into the `st.session_state`.
+        Set for selected_attraction
+        
+        Where it assigns into the `st.session_state`.
+
+        Args:
+            attraction (Attraction): Attraction to set to.
+            toggles (bool): When set to true, if the new value is equal to the previous value, it will set `selected_attraction` to None.
         """
         if self.get_selected_attraction() == attraction and toggles:
             st.session_state.selected_attraction = None
@@ -134,6 +136,17 @@ class App:
             st.session_state.selected_attraction = attraction
 
     def filtered_attractions(self, search_query: str):
+        """
+        Perform a case-insensitive filter of attractions based on a search query
+
+        Filters using the attraction's name and description.
+
+        Args: 
+            search_query (str): The target string.
+        
+        Returns:
+            list[Attraction]: A list of attractions matching the search query.
+        """
         if search_query == "":
             return self._park._attractions
         
@@ -143,6 +156,99 @@ class App:
                 attractions.append(attraction)
         
         return attractions
+
+    def _create_arrow_keys(self):
+        """
+        Create the arrow keys
+        """
+
+        is_wasd_enabled = st.toggle("Enable WASD navigation (over arrow keys)", value=False)
+        with st.container(horizontal=True, gap="small"):
+            st.button("↖", 
+                      width=40, 
+                      key="arrow_key_northwest", 
+                      on_click=self._park.user_step, 
+                      args=("northwest",))
+            st.button("↑",
+                      width=40, 
+                      key="arrow_key_north", 
+                      on_click=self._park.user_step, 
+                      args=("north",), 
+                      shortcut="W" if is_wasd_enabled else "ArrowUp")
+            st.button("↗", 
+                      width=40, 
+                      key="arrow_key_northeast", 
+                      on_click=self._park.user_step, 
+                      args=("northeast",))
+        with st.container(horizontal=True, gap="small"):
+            st.button("←", 
+                      width=40, 
+                      key="arrow_key_west", 
+                      on_click=self._park.user_step, 
+                      args=("west",), 
+                      shortcut="A" if is_wasd_enabled else "ArrowLeft")
+            st.button("", 
+                      width=40, 
+                      key="arrow_key_center", 
+                      disabled=True)
+            st.button("→", 
+                      width=40,
+                      key="arrow_key_east", 
+                      on_click=self._park.user_step, 
+                      args=("east",), 
+                      shortcut="D" if is_wasd_enabled else "ArrowRight")
+        with st.container(horizontal=True, gap="small"):
+            st.button("↙", 
+                      width=40, 
+                      key="arrow_key_southwest", 
+                      on_click=self._park.user_step, 
+                      args=("southwest",))
+            st.button("↓", 
+                      width=40, 
+                      key="arrow_key_south", 
+                      on_click=self._park.user_step, 
+                      args=("south",), 
+                      shortcut="S" if is_wasd_enabled else "ArrowDown")
+            st.button("↘", 
+                      width=40, 
+                      key="arrow_key_southeast", 
+                      on_click=self._park.user_step, 
+                      args=("southeast",))
+
+    def inject_global_styles(self):
+        """
+        Inject css styles
+        """
+
+        st.html("""
+        <style>
+        .stTextInput > label {
+            display: none;
+        }
+        
+        .stButton > button {
+            justify-content: flex-start;
+            text-align: left;
+        }
+        .stButton > button > div {
+            justify-content: flex-start;
+            text-align: left;
+        }
+
+        [class*="st-key-arrow_key_"] button kbd {
+            display: none !important;
+        }
+        [class*="st-key-arrow_key_"] button {
+            justify-content: center;
+            text-align: center;
+        }
+
+        [class*="st-key-arrow_key_"] button > div {
+            justify-content: center;
+            text-align: center;
+        }
+        </style>
+        """)
 
 
 App()
