@@ -65,9 +65,19 @@ class App:
                     {selected_attraction.get_description()}
                     """)
 
+                    st.write(f"Rating: {selected_attraction.get_rating():.1f}/5.0")
+                    rating_latest = st.feedback(options="stars", key="attraction_rating")
+                    if rating_latest is not None:
+                        st.button("submit rating", on_click=selected_attraction.add_rating, args=(rating_latest+1,))
+                        print(rating_latest+1)
                     st.button("navigate", icon="🧭")
 
         self._create_arrow_keys()
+
+    with open("map.json", "r", encoding="utf-8") as file:
+        data = json.load(file)
+    with open("map_new.json", "w", encoding="utf-8") as file:
+        json.dump(data, file, indent=4)
 
     def _create_attraction_button(self, attraction: Attraction):
         """

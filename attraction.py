@@ -1,4 +1,5 @@
 from region import Region
+import json
 
 # Create object Attraction, taking a Region as parameter
 class Attraction(Region):
@@ -9,7 +10,8 @@ class Attraction(Region):
                  region_polygon_vertices: list[tuple[int, int]],
                  entry_point: tuple[int, int],
                  coordinate_space_origin: tuple[int, int],
-                 color: str):
+                 color: str,
+                 rating: list[float]):
         """
         Initialize the Attraction object.
         """
@@ -22,6 +24,7 @@ class Attraction(Region):
         self._description = description
         self._entry_point = entry_point
         self._color = color
+        self._rating = rating
 
     @staticmethod
     def from_json(json: dict):
@@ -39,8 +42,9 @@ class Attraction(Region):
         entry_point = (json["entry_point"]["x"], json["entry_point"]["y"])
         coordinate_space_origin = (json["coordinate_space_origin"]["x"], json["coordinate_space_origin"]["y"])
         color = json["color"]
+        rating = json["rating"] if "rating" in json else []
 
-        return Attraction(name, emoji, description, region_polygon_vertices, entry_point, coordinate_space_origin, color)
+        return Attraction(name, emoji, description, region_polygon_vertices, entry_point, coordinate_space_origin, color, rating)
 
     # Getters for the name of the Attraction object
     def get_name(self):
@@ -61,6 +65,41 @@ class Attraction(Region):
     # Getters for the entry point of the Attraction object
     def get_entry_point(self):
         return (self._entry_point[0] + self._coordinate_space_origin[0], self._entry_point[1] + self._coordinate_space_origin[1])
+
+    def get_rating(self):
+        """
+        Get the rating of the Attraction object.
+
+        Returns:
+            float: The rating of the attraction.
+        """
+        return sum(self._rating)/len(self._rating)
+
+    def add_rating(self, new_rating: float):
+        """
+        Add a new rating to the Attraction object.
+
+        Args:
+            new_rating (float): The new rating to add.
+        """
+        if not isinstance(new_rating, (int, float)):
+            raise TypeError("`new_rating` must be a number.")
+        
+        if not (0 <= new_rating <= 5):
+            raise ValueError("`new_rating` must be between 0 and 5.")
+        
+        self._rating.append(new_rating)
+
+        with open("map_new.json", "r", encoding="utf-8") as file:
+            data_new = json.load(file)
+        
+        for i in data_new["attractions"]:
+            if i["name"] == self._name:
+                i["rating"] = self._rating
+                break
+        
+        with open("map_new.json", "w", encoding="utf-8") as file:
+            json.dump(data_new, file, indent=4)
 
     def case_insensitive_contains(self, query: str):
         lowered_name = self._name.lower()
