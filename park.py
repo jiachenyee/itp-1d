@@ -1,3 +1,5 @@
+import streamlit as st
+
 import matplotlib.pyplot as plt
 from matplotlib.colors import ListedColormap, BoundaryNorm
 
@@ -19,7 +21,6 @@ class Park:
         self._columns = columns
         self._attractions = attractions
         self._landmarks = landmarks
-        self._user_position = (rows, (columns // 2))
 
     # Getters for the list of Attraction objects
     def get_attractions(self):
@@ -34,12 +35,12 @@ class Park:
     retrieves all the coordinates for both attractions and landmarks
     """
     def get_all_coordinates(self):
-        return self.get_all_coordinates(self._attractions) + self.get_all_coordinates(self._landmarks)
+        return self.get_all_coordinates_for_region(self._attractions) + self.get_all_coordinates_for_region(self._landmarks)
 
     """
     retrieves all the coordinates for either attractions or landmarks
     """
-    def get_all_coordinates(self, regions):
+    def get_all_coordinates_for_region(self, regions):
         region_coordinates = []
 
         # Loop through each region in the list of regions and fill the coordinates of the region
@@ -51,12 +52,13 @@ class Park:
     """
     returns a numpy 2d array of the park's layout
     [
-        [0, 1, 2, 0]
-        [1, 1, 2, 2]
-        [0, 1, 0, 2]
-        [0, 0, 0, 0]
+        [0, 1, 2,  0]
+        [1, 1, 2,  2]
+        [0, 1, 0,  2]
+        [0, 0, -1, 0]
     ]
     
+    -1 -> user location
     0 -> pathways
     100-200 -> attractions
     2 -> landmarks
@@ -73,7 +75,7 @@ class Park:
                 data[coord[1]][coord[0]] = 100 + index
 
         # 3. repeat for landmarks
-        for coord in self.get_all_coordinates(self._landmarks):
+        for coord in self.get_all_coordinates_for_region(self._landmarks):
             data[coord[1]][coord[0]] = 1
 
         # 4. get entry points for attractions
@@ -81,17 +83,22 @@ class Park:
             point = attraction.get_entry_point()
             data[point[1]][point[0]] = 3
 
+        # 5. place the user!
+        (user_x, user_y) = self.get_user_position()
+        data[user_x][user_y] = -1
+
         # 5. return it back!
         return data
 
     def generate_colors(self):
+        user_location = "#3E62E5"
         walkways = "#C7E9B0"
-        landmarks = "#3E62E5"
+        landmarks = "#8FA1DF"
         black = "#000000"
         attractions = list(map(lambda x: x.get_color(), self._attractions))
-        all_colors = [walkways, landmarks, black] + attractions
+        all_colors = [user_location, walkways, landmarks, black] + attractions
 
-        boundaries = [-0.5, 0.5, 1.5] + [99.5 + i for i in range(len(attractions) + 1)]
+        boundaries = [-1.5, -0.5, 0.5, 1.5] + [99.5 + i for i in range(len(attractions) + 1)]
 
         return (all_colors, boundaries)
 
@@ -136,7 +143,20 @@ class Park:
         Returns:
             tuple[int, int]: (x, y) coordinates of user's position
         """
-        return self._user_position
+        try:
+            return st.session_state["user_position"]
+        except KeyError:
+            return (0, (self._columns // 2))
+
+    def set_user_position(self, position: tuple[int, int]):
+        """
+        Set the user's current position to the input position
+
+        Args:
+            position (tuple[int, int]): Position to move user to
+        """
+
+        st.session_state.user_position = position
 
     def user_step(self, direction: Direction, steps: int = 1):
         """
@@ -146,21 +166,26 @@ class Park:
             direction (Direction): Direction to move.
             steps (int): Number of steps to take in the direction.
         """
-        translation = (0, 0)
-        match direction:
-            case "north":
-                translation = (0, 1)
-            case "south":
-                translation = (0, -1)
-            case "east":
-                translation = (1, 0)
-            case "west":
-                translation = (-1, 0)
-            case _:
-                raise ValueError("Unhandled direction")
+        translation = [0, 0]
 
-        user_x, user_y = self._user_position
+        if "north" in direction:
+            translation[0] = 1 * steps
+        if "south" in direction:
+            translation[0] = -1 * steps
+        if "east" in direction:
+            translation[1] = 1 * steps
+        if "west" in direction:
+            translation[1] = -1 * steps
+
+        user_x, user_y = self.get_user_position()
         translation_x, translation_y = translation
-        
-        self._user_position = (user_x + translation_x, user_y + translation_y)
-    
+
+        final_position = (user_x + translation_x, user_y + translation_y)
+
+        if not(0 <= final_position[0] < self._columns and 0 <= final_position[0] < self._rows):
+            return
+
+        content_at_point = self.get_map_array()[final_position[0]][final_position[1]]
+
+        if content_at_point == 0:
+            self.set_user_position(final_position)

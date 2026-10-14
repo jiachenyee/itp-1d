@@ -23,7 +23,7 @@ class App:
 
     def __init__(self):
         self.inject_global_styles()
-        
+
         st.write("""
         # emotional rollercoaster
         navigate around the ups and downs!!!!!
@@ -135,19 +135,18 @@ class App:
         return attractions
 
     def _create_arrow_keys(self):
-        # self._park.get_user_position()
         with st.container(horizontal=True, gap="small"):
-            st.button("↖", width=40, key="arrow_key_northwest")
-            st.button("↑", width=40, key="arrow_key_north")
-            st.button("↗", width=40, key="arrow_key_northeast")
+            st.button("↖", width=40, key="arrow_key_northwest", on_click=self._park.user_step, args=("northwest",))
+            st.button("↑", width=40, key="arrow_key_north", on_click=self._park.user_step, args=("north",))
+            st.button("↗", width=40, key="arrow_key_northeast", on_click=self._park.user_step, args=("northeast",))
         with st.container(horizontal=True, gap="small"):
-            st.button("←", width=40, key="arrow_key_west")
-            st.button("*", width=40, key="arrow_key_center", disabled=True)
-            st.button("→", width=40, key="arrow_key_east")
+            st.button("←", width=40, key="arrow_key_west", on_click=self._park.user_step, args=("west",))
+            st.button("", width=40, key="arrow_key_center", disabled=True)
+            st.button("→", width=40, key="arrow_key_east", on_click=self._park.user_step, args=("east",))
         with st.container(horizontal=True, gap="small"):
-            st.button("↙", width=40, key="arrow_key_southwest")
-            st.button("↓", width=40, key="arrow_key_south")
-            st.button("↘", width=40, key="arrow_key_southeast")
+            st.button("↙", width=40, key="arrow_key_southwest", on_click=self._park.user_step, args=("southwest",))
+            st.button("↓", width=40, key="arrow_key_south", on_click=self._park.user_step, args=("south",))
+            st.button("↘", width=40, key="arrow_key_southeast", on_click=self._park.user_step, args=("southeast",))
 
         
 
