@@ -70,6 +70,10 @@ class App:
         self._create_arrow_keys()
 
     def _create_attraction_button(self, attraction: Attraction):
+        """
+        Create each individual attraction button in the attractions list in the sidebar.
+        """
+        
         # 1. Create a key to reference the button via CSS
         key = f"attraction_{attraction.key()}"
 
@@ -104,7 +108,9 @@ class App:
 
     def get_selected_attraction(self):
         """
-        Getter for selected_attraction where it retrieves from `st.session_state`.
+        Get the selected_attraction
+        
+        Retrieves from `st.session_state`.
 
         Returns:
             Attraction: An attraction, if available. If not, None.
@@ -116,7 +122,13 @@ class App:
 
     def set_selected_attraction(self, attraction, toggles: bool = False):
         """
-        Setter for selected_attraction where it assigns into the `st.session_state`.
+        Set for selected_attraction
+        
+        Where it assigns into the `st.session_state`.
+
+        Args:
+            attraction (Attraction): Attraction to set to.
+            toggles (bool): When set to true, if the new value is equal to the previous value, it will set `selected_attraction` to None.
         """
         if self.get_selected_attraction() == attraction and toggles:
             st.session_state.selected_attraction = None
@@ -124,6 +136,17 @@ class App:
             st.session_state.selected_attraction = attraction
 
     def filtered_attractions(self, search_query: str):
+        """
+        Perform a case-insensitive filter of attractions based on a search query
+
+        Filters using the attraction's name and description.
+
+        Args: 
+            search_query (str): The target string.
+        
+        Returns:
+            list[Attraction]: A list of attractions matching the search query.
+        """
         if search_query == "":
             return self._park._attractions
         
@@ -135,6 +158,10 @@ class App:
         return attractions
 
     def _create_arrow_keys(self):
+        """
+        Create the arrow keys
+        """
+
         is_wasd_enabled = st.toggle("Enable WASD navigation (over arrow keys)", value=False)
         with st.container(horizontal=True, gap="small"):
             st.button("↖", 
@@ -189,6 +216,10 @@ class App:
                       args=("southeast",))
 
     def inject_global_styles(self):
+        """
+        Inject css styles
+        """
+
         st.html("""
         <style>
         .stTextInput > label {
