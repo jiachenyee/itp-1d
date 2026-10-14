@@ -11,7 +11,7 @@ import json
 class App:
 
     def load_park(self):
-        with open("map.json", "r") as file:
+        with open("map.json", "r", encoding="utf-8") as file:
             data = json.load(file)
 
             attractions = []
