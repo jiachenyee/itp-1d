@@ -10,7 +10,7 @@ from landmark import *
 class Park:
 
     # Initialize the Park object with a list of Attraction and Landmark objects, and optional rows and columns
-    def __init__(self, attractions, landmarks, rows=67, columns=67):
+    def __init__(self, attractions: list[Attraction], landmarks: list[Landmark], rows:int=67, columns:int=67):
         self._rows = rows
         self._columns = columns
         self._attractions = attractions
@@ -117,16 +117,6 @@ class Park:
             interpolation="nearest",
             origin="lower"
         )
-
-        for attraction in self._attractions:
-            center = attraction.get_center()
-            ax.text(center[0], center[1], 
-                    attraction.get_name(),
-                    fontsize=12,
-                    color="black",
-                    ha="center",
-                    va="center")
-            
 
         # 7. remove the axis / annotations there so it looks like a cohesive map
         ax.axis("off")

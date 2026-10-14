@@ -6,13 +6,27 @@ class Region:
         self._region_polygon_vertices = region_polygon_vertices
         self._coordinate_space_origin = coordinate_space_origin
 
-    def _validate_region_polygon_vertices(self, region_polygon_vertices):
+    def _validate_region_polygon_vertices(self, region_polygon_vertices: list[tuple[int, int]]):
+        """
+        Checks and validates the region_polygon_vertices.
+
+        Args:
+            region_polygon_vertices (list[tuple[int, int]]): A list of (x, y) coordinates representing the vertices.
+
+        Returns:
+            bool: A boolean value determining if the polygon is valid or not.
+        """
+
         return type(region_polygon_vertices) == list and sum([1 if type(i) == tuple and len(i) == 2 and type(i[0]) == int and type(i[1]) == int else 0 for i in region_polygon_vertices]) == len(region_polygon_vertices)
 
-    """
-    in order to fill, we run a scan line down each row and check.
-    """
     def fill(self):
+        """
+        Get all coordinates the region.
+
+        Returns:
+            list[tuple[int, int]]: A list of (x, y) coordinates
+        """
+
         # 1. get bounds of scan line by retrieving the min y and min x values
         all_vertices_y_values = list(map(lambda coord: coord[1], self._region_polygon_vertices))
 
@@ -54,10 +68,20 @@ class Region:
 
         return all_coordinates
 
-    """
-    given a scanline y value, it has to return all the edges that intersect. 
-    """
-    def _get_points_with_intersection(self, scanline_y):
+    def _get_points_with_intersection(self, scanline_y: int):
+        """
+        Get all the points on the perimeter of the region that intersect the Y-axis scanline. 
+
+        It iterates through the list of all edges (defined by every two coordinate pairs,
+          including the first and last pair to close the path) and checks if it intersects with the Y-axis line. 
+          If it intersects, it adds the X value to an array.
+
+        Args:
+            scanline_y (int): The vertical scanline position
+        
+        Returns:
+            list[int]: A list x coordinates
+        """
         # 1. create a list to store all values of x where x intercept's an edge
         edges_x_values = []
 
@@ -92,12 +116,30 @@ class Region:
         
         return edges_x_values
 
-    """
-    create a nice string representation of the region
-    # -> filled areas
-    * -> entry point (optional)
-    """
     def region_string_representation(self, entry_point=None):
+        """
+        Get a string representation of the region.
+
+        | symbol | definition             |
+        |--------|------------------------|
+        | `#`    | filled areas           |
+        | `*`    | entry point (optional) |
+        
+        Example:
+        ```
+        #########
+          ######
+           ####
+         ##*####
+        ```
+
+        Args:
+            entry_point (tuple[int, int]): The vertical scanline position
+                
+        Returns:
+            str: A string representation of the region
+        """
+
         # 1. get all coordinates from the fill function
         coordinates = self.fill()
 
@@ -126,6 +168,12 @@ class Region:
         return "\n".join("".join(row) for row in grid) + f"\n{self._coordinate_space_origin}"
 
     def get_center(self):
+        """
+        Get the region's center point.
+
+        Returns:
+            tuple[int, int]: The (x, y) coordinates of the center point of the region.
+        """
         all_vertices_x_values = list(map(lambda coord: coord[0], self._region_polygon_vertices))
         all_vertices_y_values = list(map(lambda coord: coord[1], self._region_polygon_vertices))
 

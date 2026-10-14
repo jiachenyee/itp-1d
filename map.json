@@ -3,7 +3,7 @@
         {
             "name": "Perry's Playroom",
             "emoji": "🧸",
-            "description": "sample text description long long description",
+            "description": "Join in a special pythonic adventure at Perry's Playroom where you'll explore different ways to overengineer a program.",
             "region_polygon_vertices": [{"x": 1, "y": 10}, {"x": 0, "y": 9}, {"x": 0, "y": 8}, {"x": 4, "y": 4}, {"x": 4, "y": 1}, {"x": 5, "y": 0}, {"x": 13, "y": 0}, {"x": 14, "y": 1}, {"x": 14, "y": 3}, {"x": 19, "y": 8}, {"x": 19, "y": 9}, {"x": 18, "y": 10}, {"x": 17, "y": 10}, {"x": 14, "y": 7}, {"x": 13, "y": 7}, {"x": 12, "y": 6}, {"x": 7, "y": 6}, {"x": 6, "y": 7}, {"x": 5, "y": 7}, {"x": 2, "y": 10}],
             "entry_point": {"x": 17, "y": 6},
             "coordinate_space_origin": {"x": 18, "y": 55},
@@ -12,7 +12,7 @@
         {
             "name": "Felix's Favorite Flower",
             "emoji": "🌸",
-            "description": "sample text description long long description",
+            "description": "Step into Felix's Favorite Flower, where you'll learn to appreciate the beauty of Python, watch your knowledge blossom, and discover that even flowers have bugs.",
             "region_polygon_vertices": [{"x": 3, "y": 14}, {"x": 1, "y": 12}, {"x": 1, "y": 7}, {"x": 0, "y": 6}, {"x": 0, "y": 2}, {"x": 1, "y": 1}, {"x": 2, "y": 1}, {"x": 3, "y": 0}, {"x": 5, "y": 0}, {"x": 7, "y": 2}, {"x": 7, "y": 5}, {"x": 6, "y": 6}, {"x": 6, "y": 7}, {"x": 7, "y": 8}, {"x": 7, "y": 9}, {"x": 8, "y": 10}, {"x": 8, "y": 12}, {"x": 7, "y": 13}, {"x": 6, "y": 13}, {"x": 5, "y": 14}],
             "entry_point": {"x": 1, "y": 11},
             "coordinate_space_origin": {"x": 0, "y": 50},
@@ -21,7 +21,7 @@
         {
             "name": "Norman's Neverland",
             "emoji": "🏝️",
-            "description": "sample text description long long description",
+            "description": "Enter Norman's Neverland, where you'll never run out of things to try, experience never-ending bugs, and the weekly quizzes are never too far away.",
             "region_polygon_vertices": [{"x": 7, "y": 10}, {"x": 6, "y": 9}, {"x": 1, "y": 9}, {"x": 0, "y": 8}, {"x": 0, "y": 3}, {"x": 1, "y": 2}, {"x": 2, "y": 2}, {"x": 4, "y": 0}, {"x": 6, "y": 0}, {"x": 11, "y": 5}, {"x": 11, "y": 8}, {"x": 9, "y": 10}],
             "entry_point": {"x": 10, "y": 4},
             "coordinate_space_origin": {"x": 50, "y": 49},
@@ -30,7 +30,7 @@
         {
             "name": "Shijie's Studio",
             "emoji": "🎨",
-            "description": "sample text description long long description",
+            "description": "Welcome to Shijie's Studio, where Shijie is always around, at your table. Nobody really knows why he's there, and nobody remembers inviting him, but he's here to stay.",
             "region_polygon_vertices": [{"x": 7, "y": 16}, {"x": 5, "y": 14}, {"x": 5, "y": 13}, {"x": 4, "y": 12}, {"x": 4, "y": 11}, {"x": 3, "y": 10}, {"x": 3, "y": 6}, {"x": 2, "y": 5}, {"x": 2, "y": 4}, {"x": 0, "y": 2}, {"x": 0, "y": 1}, {"x": 1, "y": 0}, {"x": 4, "y": 0}, {"x": 5, "y": 1}, {"x": 6, "y": 1}, {"x": 7, "y": 2}, {"x": 7, "y": 5}, {"x": 8, "y": 6}, {"x": 8, "y": 7}, {"x": 7, "y": 8}, {"x": 7, "y": 10}, {"x": 10, "y": 13}, {"x": 10, "y": 15}, {"x": 9, "y": 16}],
             "entry_point": {"x": 0, "y": 2},
             "coordinate_space_origin": {"x": 36, "y": 48},
@@ -39,16 +39,16 @@
         {
             "name": "Bernie's Ballroom",
             "emoji": "💃",
-            "description": "sample text description long long description",
+            "description": "Experience the joys of calculus at Bernie's Ballroom, like a beautiful dance, as he slides and glides (the whiteboard) gracefully across.",
             "region_polygon_vertices": [{"x": 4, "y": 18}, {"x": 0, "y": 14}, {"x": 0, "y": 13}, {"x": 1, "y": 12}, {"x": 1, "y": 1}, {"x": 2, "y": 0}, {"x": 3, "y": 0}, {"x": 5, "y": 2}, {"x": 5, "y": 5}, {"x": 7, "y": 7}, {"x": 7, "y": 9}, {"x": 6, "y": 10}, {"x": 6, "y": 11}, {"x": 5, "y": 12}, {"x": 5, "y": 14}, {"x": 7, "y": 16}, {"x": 7, "y": 17}, {"x": 6, "y": 18}],
             "entry_point": {"x": 1, "y": 11},
             "coordinate_space_origin": {"x": 12, "y": 37},
             "color": "#CDB4DB"
         },
         {
-            "name": "Chee Liong's Chilling Chamber",
+            "name": "Chee Leong's Chilling Chamber",
             "emoji": "❄️",
-            "description": "sample text description long long description",
+            "description": "Chill out at Chee Leong's Chilling Chamber, where you'll derive great value and the limits of fun approach infinity.",
             "region_polygon_vertices": [{"x": 2, "y": 7}, {"x": 1, "y": 6}, {"x": 1, "y": 5}, {"x": 0, "y": 4}, {"x": 0, "y": 3}, {"x": 3, "y": 0}, {"x": 6, "y": 0}, {"x": 7, "y": 1}, {"x": 12, "y": 1}, {"x": 14, "y": 3}, {"x": 14, "y": 6}, {"x": 13, "y": 7}, {"x": 11, "y": 7}, {"x": 10, "y": 6}, {"x": 7, "y": 6}, {"x": 6, "y": 7}],
             "entry_point": {"x": 8, "y": 1},
             "coordinate_space_origin": {"x": 20, "y": 30},
@@ -57,7 +57,7 @@
         {
             "name": "Gordon's Gameroom",
             "emoji": "🎮",
-            "description": "sample text description long long description",
+            "description": "Enter Gordon's Gameroom where you're going to start questioning random things, and quoting random old people.",
             "region_polygon_vertices": [{"x": 6, "y": 13}, {"x": 0, "y": 7}, {"x": 0, "y": 6}, {"x": 3, "y": 3}, {"x": 3, "y": 1}, {"x": 4, "y": 0}, {"x": 6, "y": 0}, {"x": 7, "y": 1}, {"x": 11, "y": 1}, {"x": 12, "y": 2}, {"x": 12, "y": 5}, {"x": 13, "y": 6}, {"x": 13, "y": 9}, {"x": 12, "y": 10}, {"x": 10, "y": 10}, {"x": 7, "y": 13}],
             "entry_point": {"x": 12, "y": 5},
             "coordinate_space_origin": {"x": 42, "y": 26},
@@ -75,7 +75,7 @@
         {
             "name": "Eng Ying's Emporium",
             "emoji": "🛍️",
-            "description": "sample text description long long description",
+            "description": "Explore Eng Ying's Emporium where the fun never ends, like a cycle, a life cycle, a life cycle analysis...",
             "region_polygon_vertices": [{"x": 6, "y": 12}, {"x": 5, "y": 11}, {"x": 4, "y": 11}, {"x": 3, "y": 10}, {"x": 1, "y": 10}, {"x": 0, "y": 9}, {"x": 0, "y": 7}, {"x": 1, "y": 6}, {"x": 1, "y": 4}, {"x": 0, "y": 3}, {"x": 0, "y": 2}, {"x": 1, "y": 1}, {"x": 5, "y": 1}, {"x": 6, "y": 0}, {"x": 9, "y": 0}, {"x": 10, "y": 1}, {"x": 10, "y": 3}, {"x": 13, "y": 6}, {"x": 13, "y": 7}, {"x": 8, "y": 12}],
             "entry_point": {"x": 7, "y": 0},
             "coordinate_space_origin": {"x": 0, "y": 5},
