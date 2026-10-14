@@ -1,3 +1,5 @@
+import streamlit as st
+
 import matplotlib.pyplot as plt
 from matplotlib.colors import ListedColormap, BoundaryNorm
 
@@ -79,11 +81,16 @@ class Park:
         # 5. return it back!
         return data
 
+
     def generate_colors(self):
+        selected_attraction = st.session_state.get("selected_attraction", None)
         walkways = "#C7E9B0"
         landmarks = "#3E62E5"
         black = "#000000"
-        attractions = list(map(lambda x: x.get_color(), self._attractions))
+        if selected_attraction is not None:
+            attractions = list(map(lambda x: x.get_color() if x==selected_attraction else "#000000CC", self._attractions))
+        else:
+            attractions = list(map(lambda x: x.get_color(), self._attractions))
         all_colors = [walkways, landmarks, black] + attractions
 
         boundaries = [-0.5, 0.5, 1.5] + [99.5 + i for i in range(len(attractions) + 1)]
