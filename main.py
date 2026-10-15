@@ -75,7 +75,7 @@ class App:
                     st.write(f"Rating: {selected_attraction.get_rating():.1f}/5.0")
                     rating_latest = st.feedback(options="stars", key="attraction_rating")
                     if rating_latest is not None:
-                        st.button("submit rating", on_click=selected_attraction.add_rating, args=(rating_latest+1,))
+                        st.button("submit rating", on_click=selected_attraction.add_rating, args=(rating_latest+1,))   
                     st.button("navigate", icon="🧭")
 
         self._create_arrow_keys()
@@ -85,7 +85,7 @@ class App:
         """
         Create each individual attraction button in the attractions list in the sidebar.
         """
-        
+
         # 1. Create a key to reference the button via CSS
         key = f"attraction_{attraction.key()}"
 
