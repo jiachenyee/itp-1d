@@ -68,12 +68,18 @@ class App:
 
             if selected_attraction != None:
                 with st.container(height=int(total_height * 0.7), gap="xxsmall"):
-                    st.write(f"""
-                    **{selected_attraction.get_name()}**
+                    (col1, col2) = st.columns([0.8, 0.2], vertical_alignment="top")
 
-                    {selected_attraction.get_description()}
-                    """)
+                    with col1:
+                        st.write(f"**{selected_attraction.get_name()}**")
 
+                    with col2:
+                        st.button("", 
+                                  type="tertiary",
+                                  icon=":material/close:",
+                                  on_click=self.deselect_attraction)
+
+                    st.write(f"{selected_attraction.get_description()}")
                     st.write(f"Rating: {selected_attraction.get_rating():.1f}/5.0")
                     rating_latest = st.feedback(options="stars", key="attraction_rating")
                     if rating_latest is not None:
@@ -133,6 +139,12 @@ class App:
             return st.session_state["selected_attraction"]
         except KeyError:
             return None
+
+    def deselect_attraction(self):
+        """
+        Deselect the current attraction
+        """
+        st.session_state.selected_attraction = None
 
     def set_selected_attraction(self, attraction, toggles: bool = False):
         """
