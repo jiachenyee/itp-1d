@@ -10,11 +10,9 @@ import json
 
 class App:
 
-    def load_park(self):
-        data = {}
-
+    def new_map(self):
         try:
-            with open("map_template.json", "r", encoding="utf-8") as file:
+            with open("map.json", "r", encoding="utf-8") as file:
                 data = json.load(file)
         except FileNotFoundError:
             with open("map_template.json", "r", encoding="utf-8") as file:
@@ -22,13 +20,17 @@ class App:
             with open("map.json", "w", encoding="utf-8") as file:
                 json.dump(data, file, indent=4)
 
-        attractions = []
-        for attraction_data in data["attractions"]:
-            attractions.append(Attraction.from_json(attraction_data))
+    def load_park(self):
+        with open("map.json", "r", encoding="utf-8") as file:
+            data = json.load(file)
+            attractions = []
+            for attraction_data in data["attractions"]:
+                attractions.append(Attraction.from_json(attraction_data))
         
         return Park(attractions=attractions, landmarks=[])
 
     def __init__(self):
+        self.new_map()
         self.inject_global_styles()
 
         st.write("""
