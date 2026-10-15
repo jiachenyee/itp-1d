@@ -91,17 +91,19 @@ class Attraction(Region):
         
         self._rating.append(new_rating)
 
-        with open("map_new.json", "r", encoding="utf-8") as file:
+        with open("map.json", "r", encoding="utf-8") as file:
             data_new = json.load(file)
         
-        for i in data_new["attractions"]:
+        for n,i in enumerate(data_new["attractions"]):
             if i["name"] == self._name:
                 i["rating"] = self._rating
+                data_new["attractions"][n]["rating"] = self._rating
                 break
         
-        with open("map_new.json", "w", encoding="utf-8") as file:
+        with open("map.json", "w", encoding="utf-8") as file:
             json.dump(data_new, file, indent=4)
 
+        st.balloons()
         st.session_state.attraction_rating = None;
 
     def case_insensitive_contains(self, query: str):

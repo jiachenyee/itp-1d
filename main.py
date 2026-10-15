@@ -10,18 +10,27 @@ import json
 
 class App:
 
+    def new_map(self):
+        try:
+            with open("map.json", "r", encoding="utf-8") as file:
+                data = json.load(file)
+        except FileNotFoundError:
+            with open("map_template.json", "r", encoding="utf-8") as file:
+                data = json.load(file)
+            with open("map.json", "w", encoding="utf-8") as file:
+                json.dump(data, file, indent=4)
+
     def load_park(self):
         with open("map.json", "r", encoding="utf-8") as file:
             data = json.load(file)
-
             attractions = []
             for attraction_data in data["attractions"]:
                 attractions.append(Attraction.from_json(attraction_data))
-
         
         return Park(attractions=attractions, landmarks=[])
 
     def __init__(self):
+        self.new_map()
         self.inject_global_styles()
 
         st.write("""
@@ -74,16 +83,11 @@ class App:
                     st.write(f"Rating: {selected_attraction.get_rating():.1f}/5.0")
                     rating_latest = st.feedback(options="stars", key="attraction_rating")
                     if rating_latest is not None:
-                        st.button("submit rating", on_click=selected_attraction.add_rating, args=(rating_latest+1,))
-                        
+                        st.button("submit rating", on_click=selected_attraction.add_rating, args=(rating_latest+1,))   
                     st.button("navigate", icon="🧭")
 
         self._create_arrow_keys()
 
-    with open("map.json", "r", encoding="utf-8") as file:
-        data = json.load(file)
-    with open("map_new.json", "w", encoding="utf-8") as file:
-        json.dump(data, file, indent=4)
 
     def _create_attraction_button(self, attraction: Attraction):
         """

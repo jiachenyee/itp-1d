@@ -1,0 +1,1050 @@
+{
+    "attractions": [
+        {
+            "name": "Perry's Playroom",
+            "emoji": "\ud83e\uddf8",
+            "description": "Join in a special pythonic adventure at Perry's Playroom where you'll explore different ways to overengineer a program.",
+            "region_polygon_vertices": [
+                {
+                    "x": 1,
+                    "y": 10
+                },
+                {
+                    "x": 0,
+                    "y": 9
+                },
+                {
+                    "x": 0,
+                    "y": 8
+                },
+                {
+                    "x": 4,
+                    "y": 4
+                },
+                {
+                    "x": 4,
+                    "y": 1
+                },
+                {
+                    "x": 5,
+                    "y": 0
+                },
+                {
+                    "x": 13,
+                    "y": 0
+                },
+                {
+                    "x": 14,
+                    "y": 1
+                },
+                {
+                    "x": 14,
+                    "y": 3
+                },
+                {
+                    "x": 19,
+                    "y": 8
+                },
+                {
+                    "x": 19,
+                    "y": 9
+                },
+                {
+                    "x": 18,
+                    "y": 10
+                },
+                {
+                    "x": 17,
+                    "y": 10
+                },
+                {
+                    "x": 14,
+                    "y": 7
+                },
+                {
+                    "x": 13,
+                    "y": 7
+                },
+                {
+                    "x": 12,
+                    "y": 6
+                },
+                {
+                    "x": 7,
+                    "y": 6
+                },
+                {
+                    "x": 6,
+                    "y": 7
+                },
+                {
+                    "x": 5,
+                    "y": 7
+                },
+                {
+                    "x": 2,
+                    "y": 10
+                }
+            ],
+            "entry_point": {
+                "x": 17,
+                "y": 6
+            },
+            "coordinate_space_origin": {
+                "x": 18,
+                "y": 55
+            },
+            "color": "#FFB3BA",
+            "rating": [
+                4.5
+            ]
+        },
+        {
+            "name": "Felix's Favorite Flower",
+            "emoji": "\ud83c\udf38",
+            "description": "Step into Felix's Favorite Flower, where you'll learn to appreciate the beauty of Python, watch your knowledge blossom, and discover that even flowers have bugs.",
+            "region_polygon_vertices": [
+                {
+                    "x": 3,
+                    "y": 14
+                },
+                {
+                    "x": 1,
+                    "y": 12
+                },
+                {
+                    "x": 1,
+                    "y": 7
+                },
+                {
+                    "x": 0,
+                    "y": 6
+                },
+                {
+                    "x": 0,
+                    "y": 2
+                },
+                {
+                    "x": 1,
+                    "y": 1
+                },
+                {
+                    "x": 2,
+                    "y": 1
+                },
+                {
+                    "x": 3,
+                    "y": 0
+                },
+                {
+                    "x": 5,
+                    "y": 0
+                },
+                {
+                    "x": 7,
+                    "y": 2
+                },
+                {
+                    "x": 7,
+                    "y": 5
+                },
+                {
+                    "x": 6,
+                    "y": 6
+                },
+                {
+                    "x": 6,
+                    "y": 7
+                },
+                {
+                    "x": 7,
+                    "y": 8
+                },
+                {
+                    "x": 7,
+                    "y": 9
+                },
+                {
+                    "x": 8,
+                    "y": 10
+                },
+                {
+                    "x": 8,
+                    "y": 12
+                },
+                {
+                    "x": 7,
+                    "y": 13
+                },
+                {
+                    "x": 6,
+                    "y": 13
+                },
+                {
+                    "x": 5,
+                    "y": 14
+                }
+            ],
+            "entry_point": {
+                "x": 1,
+                "y": 11
+            },
+            "coordinate_space_origin": {
+                "x": 0,
+                "y": 50
+            },
+            "color": "#FFDFBA",
+            "rating": [
+                4.3,
+                2
+            ]
+        },
+        {
+            "name": "Norman's Neverland",
+            "emoji": "\ud83c\udfdd\ufe0f",
+            "description": "Enter Norman's Neverland, where you'll never run out of things to try, experience never-ending bugs, and the weekly quizzes are never too far away.",
+            "region_polygon_vertices": [
+                {
+                    "x": 7,
+                    "y": 10
+                },
+                {
+                    "x": 6,
+                    "y": 9
+                },
+                {
+                    "x": 1,
+                    "y": 9
+                },
+                {
+                    "x": 0,
+                    "y": 8
+                },
+                {
+                    "x": 0,
+                    "y": 3
+                },
+                {
+                    "x": 1,
+                    "y": 2
+                },
+                {
+                    "x": 2,
+                    "y": 2
+                },
+                {
+                    "x": 4,
+                    "y": 0
+                },
+                {
+                    "x": 6,
+                    "y": 0
+                },
+                {
+                    "x": 11,
+                    "y": 5
+                },
+                {
+                    "x": 11,
+                    "y": 8
+                },
+                {
+                    "x": 9,
+                    "y": 10
+                }
+            ],
+            "entry_point": {
+                "x": 10,
+                "y": 4
+            },
+            "coordinate_space_origin": {
+                "x": 50,
+                "y": 49
+            },
+            "color": "#FFFFBA",
+            "rating": [
+                4.0
+            ]
+        },
+        {
+            "name": "Shijie's Studio",
+            "emoji": "\ud83c\udfa8",
+            "description": "Welcome to Shijie's Studio, where Shijie is always around, at your table. Nobody really knows why he's there, and nobody remembers inviting him, but he's here to stay.",
+            "region_polygon_vertices": [
+                {
+                    "x": 7,
+                    "y": 16
+                },
+                {
+                    "x": 5,
+                    "y": 14
+                },
+                {
+                    "x": 5,
+                    "y": 13
+                },
+                {
+                    "x": 4,
+                    "y": 12
+                },
+                {
+                    "x": 4,
+                    "y": 11
+                },
+                {
+                    "x": 3,
+                    "y": 10
+                },
+                {
+                    "x": 3,
+                    "y": 6
+                },
+                {
+                    "x": 2,
+                    "y": 5
+                },
+                {
+                    "x": 2,
+                    "y": 4
+                },
+                {
+                    "x": 0,
+                    "y": 2
+                },
+                {
+                    "x": 0,
+                    "y": 1
+                },
+                {
+                    "x": 1,
+                    "y": 0
+                },
+                {
+                    "x": 4,
+                    "y": 0
+                },
+                {
+                    "x": 5,
+                    "y": 1
+                },
+                {
+                    "x": 6,
+                    "y": 1
+                },
+                {
+                    "x": 7,
+                    "y": 2
+                },
+                {
+                    "x": 7,
+                    "y": 5
+                },
+                {
+                    "x": 8,
+                    "y": 6
+                },
+                {
+                    "x": 8,
+                    "y": 7
+                },
+                {
+                    "x": 7,
+                    "y": 8
+                },
+                {
+                    "x": 7,
+                    "y": 10
+                },
+                {
+                    "x": 10,
+                    "y": 13
+                },
+                {
+                    "x": 10,
+                    "y": 15
+                },
+                {
+                    "x": 9,
+                    "y": 16
+                }
+            ],
+            "entry_point": {
+                "x": 0,
+                "y": 2
+            },
+            "coordinate_space_origin": {
+                "x": 36,
+                "y": 48
+            },
+            "color": "#E0BBE4",
+            "rating": [
+                4.7
+            ]
+        },
+        {
+            "name": "Bernie's Ballroom",
+            "emoji": "\ud83d\udc83",
+            "description": "Experience the joys of calculus at Bernie's Ballroom, like a beautiful dance, as he slides and glides (the whiteboard) gracefully across.",
+            "region_polygon_vertices": [
+                {
+                    "x": 4,
+                    "y": 18
+                },
+                {
+                    "x": 0,
+                    "y": 14
+                },
+                {
+                    "x": 0,
+                    "y": 13
+                },
+                {
+                    "x": 1,
+                    "y": 12
+                },
+                {
+                    "x": 1,
+                    "y": 1
+                },
+                {
+                    "x": 2,
+                    "y": 0
+                },
+                {
+                    "x": 3,
+                    "y": 0
+                },
+                {
+                    "x": 5,
+                    "y": 2
+                },
+                {
+                    "x": 5,
+                    "y": 5
+                },
+                {
+                    "x": 7,
+                    "y": 7
+                },
+                {
+                    "x": 7,
+                    "y": 9
+                },
+                {
+                    "x": 6,
+                    "y": 10
+                },
+                {
+                    "x": 6,
+                    "y": 11
+                },
+                {
+                    "x": 5,
+                    "y": 12
+                },
+                {
+                    "x": 5,
+                    "y": 14
+                },
+                {
+                    "x": 7,
+                    "y": 16
+                },
+                {
+                    "x": 7,
+                    "y": 17
+                },
+                {
+                    "x": 6,
+                    "y": 18
+                }
+            ],
+            "entry_point": {
+                "x": 1,
+                "y": 11
+            },
+            "coordinate_space_origin": {
+                "x": 12,
+                "y": 37
+            },
+            "color": "#CDB4DB",
+            "rating": [
+                5.0
+            ]
+        },
+        {
+            "name": "Chee Leong's Chilling Chamber",
+            "emoji": "\u2744\ufe0f",
+            "description": "Chill out at Chee Leong's Chilling Chamber, where you'll derive great value and the limits of fun approach infinity.",
+            "region_polygon_vertices": [
+                {
+                    "x": 2,
+                    "y": 7
+                },
+                {
+                    "x": 1,
+                    "y": 6
+                },
+                {
+                    "x": 1,
+                    "y": 5
+                },
+                {
+                    "x": 0,
+                    "y": 4
+                },
+                {
+                    "x": 0,
+                    "y": 3
+                },
+                {
+                    "x": 3,
+                    "y": 0
+                },
+                {
+                    "x": 6,
+                    "y": 0
+                },
+                {
+                    "x": 7,
+                    "y": 1
+                },
+                {
+                    "x": 12,
+                    "y": 1
+                },
+                {
+                    "x": 14,
+                    "y": 3
+                },
+                {
+                    "x": 14,
+                    "y": 6
+                },
+                {
+                    "x": 13,
+                    "y": 7
+                },
+                {
+                    "x": 11,
+                    "y": 7
+                },
+                {
+                    "x": 10,
+                    "y": 6
+                },
+                {
+                    "x": 7,
+                    "y": 6
+                },
+                {
+                    "x": 6,
+                    "y": 7
+                }
+            ],
+            "entry_point": {
+                "x": 8,
+                "y": 1
+            },
+            "coordinate_space_origin": {
+                "x": 20,
+                "y": 30
+            },
+            "color": "#BDE0FE",
+            "rating": [
+                4.5
+            ]
+        },
+        {
+            "name": "Gordon's Gameroom",
+            "emoji": "\ud83c\udfae",
+            "description": "Enter Gordon's Gameroom where you're going to start questioning random things, and quoting random old people.",
+            "region_polygon_vertices": [
+                {
+                    "x": 6,
+                    "y": 13
+                },
+                {
+                    "x": 0,
+                    "y": 7
+                },
+                {
+                    "x": 0,
+                    "y": 6
+                },
+                {
+                    "x": 3,
+                    "y": 3
+                },
+                {
+                    "x": 3,
+                    "y": 1
+                },
+                {
+                    "x": 4,
+                    "y": 0
+                },
+                {
+                    "x": 6,
+                    "y": 0
+                },
+                {
+                    "x": 7,
+                    "y": 1
+                },
+                {
+                    "x": 11,
+                    "y": 1
+                },
+                {
+                    "x": 12,
+                    "y": 2
+                },
+                {
+                    "x": 12,
+                    "y": 5
+                },
+                {
+                    "x": 13,
+                    "y": 6
+                },
+                {
+                    "x": 13,
+                    "y": 9
+                },
+                {
+                    "x": 12,
+                    "y": 10
+                },
+                {
+                    "x": 10,
+                    "y": 10
+                },
+                {
+                    "x": 7,
+                    "y": 13
+                }
+            ],
+            "entry_point": {
+                "x": 12,
+                "y": 5
+            },
+            "coordinate_space_origin": {
+                "x": 42,
+                "y": 26
+            },
+            "color": "#A2D2FF",
+            "rating": [
+                3.8
+            ]
+        },
+        {
+            "name": "Evelyn's Escape Room",
+            "emoji": "\ud83d\udddd\ufe0f",
+            "description": "sample text description long long description",
+            "region_polygon_vertices": [
+                {
+                    "x": 4,
+                    "y": 12
+                },
+                {
+                    "x": 3,
+                    "y": 11
+                },
+                {
+                    "x": 1,
+                    "y": 11
+                },
+                {
+                    "x": 0,
+                    "y": 10
+                },
+                {
+                    "x": 0,
+                    "y": 8
+                },
+                {
+                    "x": 1,
+                    "y": 7
+                },
+                {
+                    "x": 6,
+                    "y": 7
+                },
+                {
+                    "x": 9,
+                    "y": 4
+                },
+                {
+                    "x": 9,
+                    "y": 3
+                },
+                {
+                    "x": 12,
+                    "y": 0
+                },
+                {
+                    "x": 13,
+                    "y": 0
+                },
+                {
+                    "x": 14,
+                    "y": 1
+                },
+                {
+                    "x": 14,
+                    "y": 3
+                },
+                {
+                    "x": 13,
+                    "y": 4
+                },
+                {
+                    "x": 13,
+                    "y": 8
+                },
+                {
+                    "x": 11,
+                    "y": 10
+                },
+                {
+                    "x": 8,
+                    "y": 10
+                },
+                {
+                    "x": 6,
+                    "y": 12
+                }
+            ],
+            "entry_point": {
+                "x": 12,
+                "y": 9
+            },
+            "coordinate_space_origin": {
+                "x": 2,
+                "y": 20
+            },
+            "color": "#FFC8DD",
+            "rating": [
+                4.3
+            ]
+        },
+        {
+            "name": "Eng Ying's Emporium",
+            "emoji": "\ud83d\udecd\ufe0f",
+            "description": "Explore Eng Ying's Emporium where the fun never ends, like a cycle, a life cycle, a life cycle analysis...",
+            "region_polygon_vertices": [
+                {
+                    "x": 6,
+                    "y": 12
+                },
+                {
+                    "x": 5,
+                    "y": 11
+                },
+                {
+                    "x": 4,
+                    "y": 11
+                },
+                {
+                    "x": 3,
+                    "y": 10
+                },
+                {
+                    "x": 1,
+                    "y": 10
+                },
+                {
+                    "x": 0,
+                    "y": 9
+                },
+                {
+                    "x": 0,
+                    "y": 7
+                },
+                {
+                    "x": 1,
+                    "y": 6
+                },
+                {
+                    "x": 1,
+                    "y": 4
+                },
+                {
+                    "x": 0,
+                    "y": 3
+                },
+                {
+                    "x": 0,
+                    "y": 2
+                },
+                {
+                    "x": 1,
+                    "y": 1
+                },
+                {
+                    "x": 5,
+                    "y": 1
+                },
+                {
+                    "x": 6,
+                    "y": 0
+                },
+                {
+                    "x": 9,
+                    "y": 0
+                },
+                {
+                    "x": 10,
+                    "y": 1
+                },
+                {
+                    "x": 10,
+                    "y": 3
+                },
+                {
+                    "x": 13,
+                    "y": 6
+                },
+                {
+                    "x": 13,
+                    "y": 7
+                },
+                {
+                    "x": 8,
+                    "y": 12
+                }
+            ],
+            "entry_point": {
+                "x": 7,
+                "y": 0
+            },
+            "coordinate_space_origin": {
+                "x": 0,
+                "y": 5
+            },
+            "color": "#F8C8DC",
+            "rating": [
+                4.5
+            ]
+        },
+        {
+            "name": "Daniel's Dojo",
+            "emoji": "\ud83e\udd4b",
+            "description": "sample text description long long description",
+            "region_polygon_vertices": [
+                {
+                    "x": 2,
+                    "y": 19
+                },
+                {
+                    "x": 1,
+                    "y": 18
+                },
+                {
+                    "x": 1,
+                    "y": 17
+                },
+                {
+                    "x": 2,
+                    "y": 16
+                },
+                {
+                    "x": 2,
+                    "y": 15
+                },
+                {
+                    "x": 0,
+                    "y": 13
+                },
+                {
+                    "x": 0,
+                    "y": 11
+                },
+                {
+                    "x": 2,
+                    "y": 11
+                },
+                {
+                    "x": 4,
+                    "y": 9
+                },
+                {
+                    "x": 6,
+                    "y": 9
+                },
+                {
+                    "x": 8,
+                    "y": 7
+                },
+                {
+                    "x": 8,
+                    "y": 6
+                },
+                {
+                    "x": 9,
+                    "y": 5
+                },
+                {
+                    "x": 9,
+                    "y": 3
+                },
+                {
+                    "x": 8,
+                    "y": 2
+                },
+                {
+                    "x": 8,
+                    "y": 1
+                },
+                {
+                    "x": 9,
+                    "y": 0
+                },
+                {
+                    "x": 11,
+                    "y": 0
+                },
+                {
+                    "x": 12,
+                    "y": 1
+                },
+                {
+                    "x": 12,
+                    "y": 3
+                },
+                {
+                    "x": 13,
+                    "y": 4
+                },
+                {
+                    "x": 13,
+                    "y": 5
+                },
+                {
+                    "x": 11,
+                    "y": 7
+                },
+                {
+                    "x": 11,
+                    "y": 8
+                },
+                {
+                    "x": 9,
+                    "y": 10
+                },
+                {
+                    "x": 9,
+                    "y": 14
+                },
+                {
+                    "x": 8,
+                    "y": 15
+                },
+                {
+                    "x": 7,
+                    "y": 15
+                },
+                {
+                    "x": 5,
+                    "y": 17
+                },
+                {
+                    "x": 5,
+                    "y": 18
+                },
+                {
+                    "x": 4,
+                    "y": 19
+                }
+            ],
+            "entry_point": {
+                "x": 3,
+                "y": 19
+            },
+            "coordinate_space_origin": {
+                "x": 30,
+                "y": 4
+            },
+            "color": "#D6CDEA",
+            "rating": [
+                4.1
+            ]
+        },
+        {
+            "name": "Shawndy's Sanctuary",
+            "emoji": "\ud83c\udf3f",
+            "description": "sample text description long long description",
+            "region_polygon_vertices": [
+                {
+                    "x": 2,
+                    "y": 11
+                },
+                {
+                    "x": 1,
+                    "y": 10
+                },
+                {
+                    "x": 1,
+                    "y": 7
+                },
+                {
+                    "x": 0,
+                    "y": 6
+                },
+                {
+                    "x": 0,
+                    "y": 2
+                },
+                {
+                    "x": 2,
+                    "y": 0
+                },
+                {
+                    "x": 5,
+                    "y": 0
+                },
+                {
+                    "x": 6,
+                    "y": 1
+                },
+                {
+                    "x": 8,
+                    "y": 1
+                },
+                {
+                    "x": 11,
+                    "y": 4
+                },
+                {
+                    "x": 11,
+                    "y": 6
+                },
+                {
+                    "x": 8,
+                    "y": 9
+                },
+                {
+                    "x": 7,
+                    "y": 9
+                },
+                {
+                    "x": 5,
+                    "y": 11
+                }
+            ],
+            "entry_point": {
+                "x": 0,
+                "y": 6
+            },
+            "coordinate_space_origin": {
+                "x": 50,
+                "y": 4
+            },
+            "color": "#FFD6A5",
+            "rating": [
+                4.2
+            ]
+        }
+    ]
+}
