@@ -76,45 +76,47 @@ class Park:
         # 3. return it back!
         return data
 
-    def _get_static_map(self):
+    @st.cache_data
+    def _get_static_map(_self):
         # 1. if the map exists in the cache, use it.
-        if self._static_map != None:
-            return self._static_map
+        if _self._static_map != None:
+            return _self._static_map
         
         # 2. create a 2d array of zeros the size of the park (rows and columns)
-        data = np.zeros((self._rows, self._columns), dtype=int)
+        data = np.zeros((_self._rows, _self._columns), dtype=int)
     
         # 3. for all the attractions, set the value at its coordinates to 1
-        for (index, attraction) in enumerate(self._attractions):
+        for (index, attraction) in enumerate(_self._attractions):
             attraction_coordinates = attraction.fill()
             for coord in attraction_coordinates:
                 data[coord[1]][coord[0]] = 100 + index
     
         # 4. repeat for landmarks
-        for coord in self.get_all_coordinates_for_region(self._landmarks):
+        for coord in _self.get_all_coordinates_for_region(_self._landmarks):
             data[coord[1]][coord[0]] = 1
     
         # 5. get entry points for attractions
-        for attraction in self._attractions:
+        for attraction in _self._attractions:
             point = attraction.get_entry_point()
             data[point[1]][point[0]] = 3
 
         # 6. assign the static map to the cache
-        self._static_map = data
+        _self._static_map = data
 
         # 7. return it back!
         return data
 
-    def generate_colors(self):
+    @st.cache_data
+    def generate_colors(_self):
         selected_attraction = st.session_state.get("selected_attraction", None)
         user_location = "#3E62E5"
         walkways = "#C7E9B0"
         landmarks = "#8FA1DF"
         black = "#000000"
         if selected_attraction is not None:
-            attractions = list(map(lambda x: x.get_color() if x==selected_attraction else "#00000067", self._attractions))
+            attractions = list(map(lambda x: x.get_color() if x==selected_attraction else "#00000067", _self._attractions))
         else:
-            attractions = list(map(lambda x: x.get_color(), self._attractions))
+            attractions = list(map(lambda x: x.get_color(), _self._attractions))
         all_colors = [user_location, walkways, landmarks, black] + attractions
 
         boundaries = [-1.5, -0.5, 0.5, 1.5] + [99.5 + i for i in range(len(attractions) + 1)]
@@ -138,7 +140,10 @@ class Park:
         data = self.get_map_array()
 
         # 5. create a plot where each cell's size is 10x10
-        fig, ax = plt.subplots(figsize=(10, 10))
+        fig, ax = plt.subplots(
+            figsize=(3, 3),
+            dpi=300
+        )
 
         # 6. make the graph with the data, color map, boundary, and origin set to bottom left
         ax.imshow(
@@ -147,6 +152,13 @@ class Park:
             norm=boundary_norm,
             interpolation="nearest",
             origin="lower"
+        )
+
+        fig.subplots_adjust(
+            left=0,
+            right=1,
+            bottom=0,
+            top=1
         )
 
         # 7. remove the axis / annotations there so it looks like a cohesive map
@@ -204,7 +216,7 @@ class Park:
         if not(0 <= final_position[0] < self._columns and 0 <= final_position[1] < self._rows):
             return
 
-        # content_at_point = self.get_map_array()[final_position[0]][final_position[1]]
+        content_at_point = self._get_static_map()[final_position[0]][final_position[1]]
 
-        # if content_at_point == 0:
-        self.set_user_position(final_position)
+        if content_at_point == 0:
+            self.set_user_position(final_position)
