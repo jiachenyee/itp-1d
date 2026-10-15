@@ -76,41 +76,40 @@ class Park:
         # 3. return it back!
         return data
 
-    @st.cache_data
-    def _get_static_map(_self):
+    def _get_static_map(self):
         # 1. if the map exists in the cache, use it.
-        if _self._static_map != None:
-            return _self._static_map
+        if self._static_map is not None:
+            return self._static_map
         
         # 2. create a 2d array of zeros the size of the park (rows and columns)
-        data = np.zeros((_self._rows, _self._columns), dtype=int)
+        data = np.zeros((self._rows, self._columns), dtype=int)
     
         # 3. for all the attractions, set the value at its coordinates to 1
-        for (index, attraction) in enumerate(_self._attractions):
+        for (index, attraction) in enumerate(self._attractions):
             attraction_coordinates = attraction.fill()
             for coord in attraction_coordinates:
                 data[coord[1]][coord[0]] = 100 + index
     
         # 4. repeat for landmarks
-        for coord in _self.get_all_coordinates_for_region(_self._landmarks):
+        for coord in self.get_all_coordinates_for_region(self._landmarks):
             data[coord[1]][coord[0]] = 1
     
         # 5. get entry points for attractions
-        for attraction in _self._attractions:
+        for attraction in self._attractions:
             point = attraction.get_entry_point()
             data[point[1]][point[0]] = 3
 
         # 6. assign the static map to the cache
-        _self._static_map = data
+        self._static_map = data
 
         # 7. return it back!
         return data
 
-    @st.cache_data
     def generate_colors(_self):
         selected_attraction = st.session_state.get("selected_attraction", None)
+        
         user_location = "#3E62E5"
-        walkways = "#C7E9B0"
+        walkways = "#C7E9B0" if selected_attraction is None else "#6E8361"
         landmarks = "#8FA1DF"
         black = "#000000"
         if selected_attraction is not None:
