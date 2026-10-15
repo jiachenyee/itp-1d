@@ -62,6 +62,7 @@ class Park:
     -1 -> user location
     0 -> pathways
     100-200 -> attractions
+    200-300 -> attraction borders
     2 -> landmarks
     3 -> entry points
     """
@@ -84,25 +85,24 @@ class Park:
         # 2. create a 2d array of zeros the size of the park (rows and columns)
         data = np.zeros((self._rows, self._columns), dtype=int)
     
-        # 3. for all the attractions, set the value at its coordinates to 1
+        # 3. for all the attractions, set the value at its coordinates to their number
         for (index, attraction) in enumerate(self._attractions):
-            attraction_coordinates = attraction.fill()
-            for coord in attraction_coordinates:
+            fill_coordinates = attraction.fill()
+            perimeter_coordinates = attraction.get_perimeter_coordinates()
+
+            for coord in fill_coordinates:
                 data[coord[1]][coord[0]] = 100 + index
+            for coord in perimeter_coordinates:
+                data[coord[1]][coord[0]] = 200 + index
     
         # 4. repeat for landmarks
         for coord in self.get_all_coordinates_for_region(self._landmarks):
             data[coord[1]][coord[0]] = 1
-    
-        # 5. get entry points for attractions
-        for attraction in self._attractions:
-            point = attraction.get_entry_point()
-            data[point[1]][point[0]] = 3
 
-        # 6. assign the static map to the cache
+        # 5. assign the static map to the cache
         self._static_map = data
 
-        # 7. return it back!
+        # 6. return it back!
         return data
 
     def generate_colors(_self):
@@ -112,13 +112,21 @@ class Park:
         walkways = "#C7E9B0" if selected_attraction is None else "#6E8361"
         landmarks = "#8FA1DF"
         black = "#000000"
-        if selected_attraction is not None:
-            attractions = list(map(lambda x: x.get_color() if x==selected_attraction else "#00000067", _self._attractions))
-        else:
-            attractions = list(map(lambda x: x.get_color(), _self._attractions))
-        all_colors = [user_location, walkways, landmarks, black] + attractions
 
-        boundaries = [-1.5, -0.5, 0.5, 1.5] + [99.5 + i for i in range(len(attractions) + 1)]
+        if selected_attraction is not None:
+            attractions, attraction_borders = zip(*[
+                (x.get_color(), x.get_border_color())
+                if x == selected_attraction else ("#00000067", "#00000067") 
+                for x in _self._attractions
+            ])
+        else:
+            attractions, attraction_borders = zip(*[
+                (x.get_color(), x.get_border_color()) for x in _self._attractions
+            ])
+
+        all_colors = [user_location, walkways, landmarks, black] + list(attractions) + [black] + list(attraction_borders)
+
+        boundaries = [-1.5, -0.5, 0.5, 1.5] + [99.5 + i for i in range(len(attractions) + 1)] + [199.5 + i for i in range(len(attractions) + 1)]
 
         return (all_colors, boundaries)
 
@@ -217,5 +225,5 @@ class Park:
 
         content_at_point = self._get_static_map()[final_position[0]][final_position[1]]
 
-        if content_at_point == 0:
+        if content_at_point < 200:
             self.set_user_position(final_position)

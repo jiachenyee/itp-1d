@@ -1,5 +1,5 @@
 class Region:
-    def __init__(self, region_polygon_vertices, coordinate_space_origin=(0, 0)):
+    def __init__(self, region_polygon_vertices, coordinate_space_origin: tuple[int, int]=(0, 0)):
         if not self._validate_region_polygon_vertices(region_polygon_vertices):
             raise TypeError("Invalid perimeter_coordinates")
 
@@ -24,7 +24,7 @@ class Region:
         Get all coordinates the region.
 
         Returns:
-            list[tuple[int, int]]: A list of (x, y) coordinates
+            list[tuple[int, int]], list[tuple[int, int]]]: A tuple containing a list of (x, y) coordinates denoting the filled area
         """
 
         # 1. get bounds of scan line by retrieving the min y and min x values
@@ -68,6 +68,73 @@ class Region:
 
         return all_coordinates
 
+    def get_perimeter_coordinates(self):
+        perimeter_coordinates = []
+
+        vertices = self._region_polygon_vertices
+
+        method = getattr(self, "get_raw_entry_point", None)
+        if callable(method):
+            entry_point = method()
+        else:
+            entry_point = None
+
+        for i in range(len(vertices)):
+            start = vertices[i]
+            end = vertices[(i + 1) % len(vertices)] # modulo to loop back to the first element
+
+            points = self._interpolate_coordinates(start, end)
+
+            for x, y in points:
+                if entry_point == (x, y): continue
+                perimeter_coordinates.append((
+                    x + self._coordinate_space_origin[0],
+                    y + self._coordinate_space_origin[1]
+                ))
+
+        return perimeter_coordinates
+
+    def _interpolate_coordinates(self, start, end):
+        """
+        Get all coordinates between two points
+
+        Args:
+            start (tuple[int, int]): Starting (x, y) coordinate.
+            end (tuple[int, int]): Ending (x, y) coordinate.
+
+        Returns:
+            list[tuple[int, int]]: Interpolated coordinates.
+        """
+        x1, y1 = start
+        x2, y2 = end
+
+        points = []
+
+        dx = abs(x2 - x1)
+        dy = abs(y2 - y1)
+
+        sx = 1 if x1 < x2 else -1
+        sy = 1 if y1 < y2 else -1
+
+        error = dx - dy
+
+        while True:
+            points.append((x1, y1))
+
+            if x1 == x2 and y1 == y2:
+                break
+
+            e2 = 2 * error
+
+            if e2 > -dy:
+                error -= dy
+                x1 += sx
+
+            if e2 < dx:
+                error += dx
+                y1 += sy
+
+        return points
     def _get_points_with_intersection(self, scanline_y: int):
         """
         Get all the points on the perimeter of the region that intersect the Y-axis scanline. 
