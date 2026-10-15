@@ -1,5 +1,6 @@
 from region import Region
 import json
+import streamlit as st
 
 # Create object Attraction, taking a Region as parameter
 class Attraction(Region):
@@ -100,6 +101,8 @@ class Attraction(Region):
         
         with open("map_new.json", "w", encoding="utf-8") as file:
             json.dump(data_new, file, indent=4)
+
+        st.session_state.attraction_rating = None;
 
     def case_insensitive_contains(self, query: str):
         lowered_name = self._name.lower()
