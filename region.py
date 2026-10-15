@@ -6,7 +6,7 @@ class Region:
         self._region_polygon_vertices = region_polygon_vertices
         self._coordinate_space_origin = coordinate_space_origin
 
-    def _validate_region_polygon_vertices(self, region_polygon_vertices: list[tuple[int, int]]):
+    def _validate_region_polygon_vertices(self, region_polygon_vertices):
         """
         Checks and validates the region_polygon_vertices.
 

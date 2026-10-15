@@ -20,7 +20,8 @@ class App:
             with open("map.json", "w", encoding="utf-8") as file:
                 json.dump(data, file, indent=4)
 
-    def load_park(self):
+    @st.cache_data
+    def load_park(_self):
         with open("map.json", "r", encoding="utf-8") as file:
             data = json.load(file)
             attractions = []
@@ -52,42 +53,44 @@ class App:
             st.pyplot(fig)
 
         with sidebar_column:
-            search_query = st.text_input("Search", type='search', label_visibility="hidden", live=True)
-
-            search_results = self.filtered_attractions(search_query)
-
-            selected_attraction = self.get_selected_attraction()
-
-            total_height = 422.0
-            with st.container(height=int(total_height * (1 if selected_attraction == None else 0.3)),
-                              gap="xxsmall"):
-                if len(search_results) == 0:
-                    st.write(f"🔍\n\n**no results for \"{search_query}\"**\n\ncheck the spelling or try a new search.")
-                for attraction in search_results:
-                    self._create_attraction_button(attraction)
-
-            if selected_attraction != None:
-                with st.container(height=int(total_height * 0.7), gap="xxsmall"):
-                    (col1, col2) = st.columns([0.8, 0.2], vertical_alignment="top")
-
-                    with col1:
-                        st.write(f"**{selected_attraction.get_name()}**")
-
-                    with col2:
-                        st.button("", 
-                                  type="tertiary",
-                                  icon=":material/close:",
-                                  on_click=self.deselect_attraction)
-
-                    st.write(f"{selected_attraction.get_description()}")
-                    st.write(f"Rating: {selected_attraction.get_rating():.1f}/5.0")
-                    rating_latest = st.feedback(options="stars", key="attraction_rating")
-                    if rating_latest is not None:
-                        st.button("submit rating", on_click=selected_attraction.add_rating, args=(rating_latest+1,))   
-                    st.button("navigate", icon="🧭")
+            self._create_sidebar_column()
 
         self._create_arrow_keys()
 
+    def _create_sidebar_column(self):
+        search_query = st.text_input("Search", type='search', label_visibility="hidden", live=True)
+
+        search_results = self.filtered_attractions(search_query)
+
+        selected_attraction = self.get_selected_attraction()
+
+        total_height = 422.0
+        with st.container(height=int(total_height * (1 if selected_attraction == None else 0.3)),
+                          gap="xxsmall"):
+            if len(search_results) == 0:
+                st.write(f"🔍\n\n**no results for \"{search_query}\"**\n\ncheck the spelling or try a new search.")
+            for attraction in search_results:
+                self._create_attraction_button(attraction)
+
+        if selected_attraction != None:
+            with st.container(height=int(total_height * 0.7), gap="xxsmall"):
+                (col1, col2) = st.columns([0.8, 0.2], vertical_alignment="top")
+
+                with col1:
+                    st.write(f"**{selected_attraction.get_name()}**")
+
+                with col2:
+                    st.button("", 
+                              type="tertiary",
+                              icon=":material/close:",
+                              on_click=self.deselect_attraction)
+
+                st.write(f"{selected_attraction.get_description()}")
+                st.write(f"Rating: {selected_attraction.get_rating():.1f}/5.0")
+                rating_latest = st.feedback(options="stars", key="attraction_rating")
+                if rating_latest is not None:
+                    st.button("submit rating", on_click=selected_attraction.add_rating, args=(rating_latest+1,))   
+                st.button("navigate", icon="🧭")
 
     def _create_attraction_button(self, attraction: Attraction):
         """

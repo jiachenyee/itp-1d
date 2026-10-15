@@ -17,6 +17,7 @@ class Park:
 
     # Initialize the Park object with a list of Attraction and Landmark objects, and optional rows and columns
     def __init__(self, attractions: list[Attraction], landmarks: list[Landmark], rows:int=67, columns:int=67):
+        self._static_map = None
         self._rows = rows
         self._columns = columns
         self._attractions = attractions
@@ -65,31 +66,44 @@ class Park:
     3 -> entry points
     """
     def get_map_array(self):
-        # 1. create a 2d array of zeros the size of the park (rows and columns)
-        data = np.zeros((self._rows, self._columns), dtype=int)
+        # 1. get the static version of the map - these are elements that wont change as the park progresses
+        data = self._get_static_map()
 
-        # 2. for all the attractions, set the value at its coordinates to 1
+        # 2. place the user!
+        (user_x, user_y) = self.get_user_position()
+        data[user_x][user_y] = -1
+
+        # 3. return it back!
+        return data
+
+    def _get_static_map(self):
+        # 1. if the map exists in the cache, use it.
+        if self._static_map != None:
+            return self._static_map
+        
+        # 2. create a 2d array of zeros the size of the park (rows and columns)
+        data = np.zeros((self._rows, self._columns), dtype=int)
+    
+        # 3. for all the attractions, set the value at its coordinates to 1
         for (index, attraction) in enumerate(self._attractions):
             attraction_coordinates = attraction.fill()
             for coord in attraction_coordinates:
                 data[coord[1]][coord[0]] = 100 + index
-
-        # 3. repeat for landmarks
+    
+        # 4. repeat for landmarks
         for coord in self.get_all_coordinates_for_region(self._landmarks):
             data[coord[1]][coord[0]] = 1
-
-        # 4. get entry points for attractions
+    
+        # 5. get entry points for attractions
         for attraction in self._attractions:
             point = attraction.get_entry_point()
             data[point[1]][point[0]] = 3
 
-        # 5. place the user!
-        (user_x, user_y) = self.get_user_position()
-        data[user_x][user_y] = -1
+        # 6. assign the static map to the cache
+        self._static_map = data
 
-        # 5. return it back!
+        # 7. return it back!
         return data
-
 
     def generate_colors(self):
         selected_attraction = st.session_state.get("selected_attraction", None)
@@ -187,10 +201,10 @@ class Park:
 
         final_position = (user_x + translation_x, user_y + translation_y)
 
-        if not(0 <= final_position[0] < self._columns and 0 <= final_position[0] < self._rows):
+        if not(0 <= final_position[0] < self._columns and 0 <= final_position[1] < self._rows):
             return
 
-        content_at_point = self.get_map_array()[final_position[0]][final_position[1]]
+        # content_at_point = self.get_map_array()[final_position[0]][final_position[1]]
 
-        if content_at_point == 0:
-            self.set_user_position(final_position)
+        # if content_at_point == 0:
+        self.set_user_position(final_position)
