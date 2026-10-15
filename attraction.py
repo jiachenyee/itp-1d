@@ -103,7 +103,10 @@ class Attraction(Region):
         with open("map.json", "w", encoding="utf-8") as file:
             json.dump(data_new, file, indent=4)
 
-        st.balloons()
+        if new_rating>=3:
+            st.balloons()
+        else:
+            st.snow()
         st.session_state.attraction_rating = None;
 
     def case_insensitive_contains(self, query: str):
