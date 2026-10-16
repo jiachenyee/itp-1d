@@ -165,7 +165,28 @@ class Park:
 
         return fig
 
+    def get_user_click_position(self):
+        """
+        Get the current user's click position
+
+        Returns:
+            tuple[int, int]: (x, y) coordinates of user's click position
+        """
+        try:
+            return st.session_state["user_click_position"]
+        except KeyError:
+            return None
     
+    def set_user_click_position(self, position: tuple[int, int]):
+        """
+        Set the user's current click position to the input position
+
+        Args:
+            position (tuple[int, int]): Position to move user to
+        """
+
+        st.session_state.user_click_position = position
+        
     def get_user_position(self):
         """
         Get the current user's position

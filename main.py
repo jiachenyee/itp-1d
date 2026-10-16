@@ -31,7 +31,6 @@ class App:
         return Park(attractions=attractions, landmarks=[])
 
     def __init__(self):
-        self.new_map()
         self.inject_global_styles()
 
         st.write("""
@@ -50,12 +49,67 @@ class App:
         plt.close(fig)
 
         with map_column:
-            st.pyplot(fig)
+            with st.container(key="park_wrap"):
+                st.pyplot(fig, width=470)
+                with st.container(key="park_overlay"):
+                    self._create_click_map()
 
         with sidebar_column:
             self._create_sidebar_column()
 
         self._create_arrow_keys()
+
+    def _create_click_map(self):
+        """
+        Create the click map
+        """
+
+        # fig = self._park.get_map()
+
+        # st.pyplot(fig)
+        my_component = st.components.v2.component(
+            name="theme_park_click",
+            html="""<div id="area"></div>""",
+            css="""
+            div {
+                width: 470px;
+                height: 470px;
+                background-color: rgba(0,0,0,0);
+                z-index: 5;
+            }
+            """,
+            js="""
+            export default function ({ parentElement, setStateValue }) {
+                const area = parentElement.querySelector("#area");
+
+                const onClick = (e) => {
+                    const rect = area.getBoundingClientRect();
+                    setStateValue("click", {
+                        x: (e.clientX - rect.left) * 670 / 470 - 15,
+                        y: ((rect.height - (e.clientY - rect.top)) * 670 / 470) - 15,  // flipped, 0,0 bottom-left
+                    });
+                };
+
+                area.addEventListener("click", onClick);
+                return () => area.removeEventListener("click", onClick);
+            }
+            """,
+        )
+
+        def _on_click_change():
+            pass  # needed so "click" appears on the result
+
+        result = my_component(key="theme_park_click", on_click_change=_on_click_change)
+
+        click_data = result.click
+        if click_data:
+            self._park.set_user_click_position((click_data["x"]//10, click_data["y"]//10))
+            content_at_point = self._park._get_static_map()[int(self._park.get_user_click_position()[1])][int(self._park.get_user_click_position()[0])]
+            with open("map.json", "r", encoding="utf-8") as file:
+                data = json.load(file)
+            selected_attraction = data["attractions"][(content_at_point - 100)%100] if content_at_point >= 100 else None
+            self.set_selected_attraction(Attraction.from_json(selected_attraction) if selected_attraction else None, toggles=False)
+            
 
     def _create_sidebar_column(self):
         search_query = st.text_input("Search", type='search', label_visibility="hidden", live=True)
@@ -276,8 +330,22 @@ class App:
             justify-content: center;
             text-align: center;
         }
+
+        .st-key-park_wrap {
+            position: relative;
+            width: 470px;
+        }
+        .st-key-park_overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 470px;
+            height: 470px;
+            z-index: 10;
+        }
         </style>
         """)
 
 
 App()
+
