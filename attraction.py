@@ -25,6 +25,7 @@ class Attraction(Region):
         self._description = description
         self._entry_point = entry_point
         self._color = color
+        self._border_color = self.darken_hex(color)
         self._rating = rating
 
     @staticmethod
@@ -54,6 +55,10 @@ class Attraction(Region):
     # Getters for the color of the Attraction object
     def get_color(self):
         return self._color
+
+    # Getters for the border color of the Attraction object
+    def get_border_color(self):
+        return self._border_color
     
     # Getters for the emoji of the Attraction object
     def get_emoji(self):
@@ -66,6 +71,9 @@ class Attraction(Region):
     # Getters for the entry point of the Attraction object
     def get_entry_point(self):
         return (self._entry_point[0] + self._coordinate_space_origin[0], self._entry_point[1] + self._coordinate_space_origin[1])
+
+    def get_raw_entry_point(self):
+        return self._entry_point
 
     def get_rating(self):
         """
@@ -128,3 +136,11 @@ class Attraction(Region):
 
     def key(self):
         return self._name.replace(" ", "_").replace("'", "_").lower()
+
+    def darken_hex(self, hex_color: str, darkness: float = 0.8):
+        hex_color = hex_color[1:]
+
+        rgb = [int(hex_color[i:i+2], 16) for i in (0, 2, 4)]
+        darker = [int(channel * darkness) for channel in rgb]
+
+        return "#{:02x}{:02x}{:02x}".format(*darker)
