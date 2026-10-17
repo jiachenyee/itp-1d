@@ -40,7 +40,7 @@ class App:
 
         map_column, sidebar_column = st.columns([0.7, 0.3])
 
-        landmark = Landmark("67", [(40,20), (50,20), (50,10), (20,20)])
+        #landmark = Landmark("67", [(40,20), (50,20), (50,10), (20,20)])
 
         self._park = self.load_park()
 
