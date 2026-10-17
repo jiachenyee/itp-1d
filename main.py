@@ -97,18 +97,14 @@ class App:
         )
 
         def _on_click_change():
-            pass  # needed so "click" appears on the result
+            click_data = st.session_state["theme_park_click"]["click"] if "theme_park_click" in st.session_state and "click" in st.session_state["theme_park_click"] else None
+            if click_data:
+                self._park.set_user_click_position((click_data["x"]//10, click_data["y"]//10))
+                content_at_point = self._park._get_static_map()[int(self._park.get_user_click_position()[1])][int(self._park.get_user_click_position()[0])]
 
+                selected_attraction = self._park.get_attractions()[(content_at_point - 100)%100] if content_at_point >= 100 else None
+                self.set_selected_attraction(selected_attraction if selected_attraction else None, toggles=False)
         result = my_component(key="theme_park_click", on_click_change=_on_click_change)
-
-        click_data = result.click
-        if click_data:
-            self._park.set_user_click_position((click_data["x"]//10, click_data["y"]//10))
-            content_at_point = self._park._get_static_map()[int(self._park.get_user_click_position()[1])][int(self._park.get_user_click_position()[0])]
-            with open("map.json", "r", encoding="utf-8") as file:
-                data = json.load(file)
-            selected_attraction = data["attractions"][(content_at_point - 100)%100] if content_at_point >= 100 else None
-            self.set_selected_attraction(Attraction.from_json(selected_attraction) if selected_attraction else None, toggles=False)
             
 
     def _create_sidebar_column(self):
