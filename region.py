@@ -11,7 +11,7 @@ class Region:
         Checks and validates the region_polygon_vertices.
 
         Args:
-            region_polygon_vertices (list[tuple[int, int]]): A list of (x, y) coordinates representing the vertices.
+            region_polygon_vertices (list[dict["x": int, "y": int]]): A dictionary of {"x": x, "y": y} coordinates representing the vertices.
 
         Returns:
             bool: A boolean value determining if the polygon is valid or not.
