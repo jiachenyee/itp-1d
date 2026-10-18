@@ -9,8 +9,15 @@ from park import *
 import json
 
 class App:
+    def get_map(self):
+        """
+        Gets the persisted map file if available. If not, it creates a brand new map.
 
-    def new_map(self):
+        Retrieves map.json if it exists, otherwise, it copies map_template.json and creates map.json.
+
+        Returns: 
+            dict: The map data.
+        """
         try:
             with open("map.json", "r", encoding="utf-8") as file:
                 data = json.load(file)
@@ -20,20 +27,26 @@ class App:
             with open("map.json", "w", encoding="utf-8") as file:
                 json.dump(data, file, indent=4)
 
+        return data
+
     @st.cache_data
     def load_park(_self):
-        with open("map.json", "r", encoding="utf-8") as file:
-            data = json.load(file)
-            attractions = []
-            for attraction_data in data["attractions"]:
-                attractions.append(Attraction.from_json(attraction_data))
+        """
+        Load the park's information from the JSON file.
+
+        Returns: 
+            Park: The decoded Park value.
+        """
+        data = _self.get_map()
+        
+        attractions = []
+        for attraction_data in data["attractions"]:
+            attractions.append(Attraction.from_json(attraction_data))
         
         return Park(attractions=attractions, pathway=[])
 
     def __init__(self):
         self.inject_global_styles()
-
-        self.new_map()
 
         st.write("""
         # emotional rollercoaster
@@ -41,8 +54,6 @@ class App:
         """)
 
         map_column, sidebar_column = st.columns([0.7, 0.3])
-
-        #landmark = Landmark("67", [(40,20), (50,20), (50,10), (20,20)])
 
         self._park = self.load_park()
 
@@ -54,22 +65,19 @@ class App:
             with st.container(key="park_wrap"):
                 st.pyplot(fig, width=470)
                 with st.container(key="park_overlay"):
-                    self._create_click_map()
+                    self._create_map_click_handler()
 
         with sidebar_column:
             self._create_sidebar_column()
 
         self._create_arrow_keys()
 
-    def _create_click_map(self):
+    def _create_map_click_handler(self):
         """
-        Create the click map
+        Create click handler for the map.
         """
 
-        # fig = self._park.get_map()
-
-        # st.pyplot(fig)
-        my_component = st.components.v2.component(
+        component = st.components.v2.component(
             name="theme_park_click",
             html="""<div id="area"></div>""",
             css="""
@@ -99,18 +107,26 @@ class App:
         )
 
         def _on_click_change():
+            """
+            Handle incoming clicks, determine the location of click, and set it to the seelcted_attraction.
+            """
+
             click_data = st.session_state["theme_park_click"]["click"] if "theme_park_click" in st.session_state and "click" in st.session_state["theme_park_click"] else None
             if click_data:
                 self._park.set_user_click_position((click_data["x"]//10, click_data["y"]//10))
                 content_at_point = self._park._get_static_map()[int(self._park.get_user_click_position()[1])][int(self._park.get_user_click_position()[0])]
 
                 selected_attraction = self._park.get_attractions()[(content_at_point - 100)%100] if content_at_point >= 100 else None
-                self.set_selected_attraction(selected_attraction if selected_attraction else None, toggles=False)
+                self.set_selected_attraction(selected_attraction if selected_attraction else None, toggles=True)
 
-        my_component(key="theme_park_click", on_click_change=_on_click_change)  
+        component(key="theme_park_click", on_click_change=_on_click_change)  
             
 
     def _create_sidebar_column(self):
+        """
+        Create sidebar column which contains the search bar, sort picker, and the list of attractions.
+        """
+
         search_query = st.text_input("Search", type='search', label_visibility="hidden", live=True)
         option = st.selectbox("Sort by", ["Name", "Rating", "Distance"], label_visibility="visible")
 
@@ -249,10 +265,10 @@ class App:
 
     def _create_arrow_keys(self):
         """
-        Create the arrow keys
+        Create the arrow keys and WASD toggle
         """
 
-        is_wasd_enabled = st.toggle("Enable WASD navigation (over arrow keys)", value=False)
+        is_wasd_enabled = st.toggle("Enable WASD navigation (over arrow keys)", value=True)
         with st.container(horizontal=True, gap="small"):
             st.button("", 
                       width=40, 
@@ -348,7 +364,6 @@ class App:
         }
         </style>
         """)
-
 
 App()
 
