@@ -112,7 +112,6 @@ class App:
         search_query = st.text_input("Search", type='search', label_visibility="hidden", live=True)
 
         search_results = self.filtered_attractions(search_query)
-
         selected_attraction = self.get_selected_attraction()
 
         total_height = 422.0

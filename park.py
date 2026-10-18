@@ -72,7 +72,7 @@ class Park:
 
         # 2. place the user!
         (user_x, user_y) = self.get_user_position()
-        data[user_x][user_y] = -1
+        data[user_y][user_x] = -1
 
         # 3. return it back!
         return data
@@ -206,7 +206,7 @@ class Park:
         try:
             return st.session_state["user_position"]
         except KeyError:
-            return (0, (self._columns // 2))
+            return ((self._columns // 2), 0)
 
     def set_user_position(self, position: tuple[int, int]):
         """
@@ -229,13 +229,13 @@ class Park:
         translation = [0, 0]
 
         if "north" in direction:
-            translation[0] = 1 * steps
-        if "south" in direction:
-            translation[0] = -1 * steps
-        if "east" in direction:
             translation[1] = 1 * steps
-        if "west" in direction:
+        if "south" in direction:
             translation[1] = -1 * steps
+        if "east" in direction:
+            translation[0] = 1 * steps
+        if "west" in direction:
+            translation[0] = -1 * steps
 
         user_x, user_y = self.get_user_position()
         translation_x, translation_y = translation
@@ -245,7 +245,7 @@ class Park:
         if not(0 <= final_position[0] < self._columns and 0 <= final_position[1] < self._rows):
             return
 
-        content_at_point = self._get_static_map()[final_position[0]][final_position[1]]
+        content_at_point = self._get_static_map()[final_position[1]][final_position[0]]
 
         if content_at_point < 200:
             self.set_user_position(final_position)
