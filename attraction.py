@@ -5,14 +5,14 @@ import streamlit as st
 # Create object Attraction, taking a Region as parameter
 class Attraction(Region):
     def __init__(self, 
-                 name: str, 
-                 emoji: str,
-                 description: str,
-                 region_polygon_vertices: list[tuple[int, int]],
-                 entry_point: tuple[int, int],
-                 coordinate_space_origin: tuple[int, int],
-                 color: str,
-                 rating: list[float]):
+                name: str, 
+                emoji: str,
+                description: str,
+                region_polygon_vertices: list[tuple[int, int]],
+                entry_point: tuple[int, int],
+                coordinate_space_origin: tuple[int, int],
+                color: str,
+                rating: list[float]):
         """
         Initialize the Attraction object.
         """
