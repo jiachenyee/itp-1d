@@ -641,7 +641,7 @@
         {
             "name": "Evelyn's Escape Room",
             "emoji": "\ud83d\udddd\ufe0f",
-            "description": "sample text description long long description",
+            "description": "Try and escape from Evelyn's Escape Room, which was inspired from the scare houses at Halloween Horror nights",
             "region_polygon_vertices": [
                 {
                     "x": 4,

@@ -104,7 +104,8 @@ class App:
 
                 selected_attraction = self._park.get_attractions()[(content_at_point - 100)%100] if content_at_point >= 100 else None
                 self.set_selected_attraction(selected_attraction if selected_attraction else None, toggles=False)
-        result = my_component(key="theme_park_click", on_click_change=_on_click_change)
+
+        my_component(key="theme_park_click", on_click_change=_on_click_change)  
             
 
     def _create_sidebar_column(self):
@@ -243,22 +244,20 @@ class App:
 
         is_wasd_enabled = st.toggle("Enable WASD navigation (over arrow keys)", value=False)
         with st.container(horizontal=True, gap="small"):
-            st.button("↖", 
+            st.button("", 
                       width=40, 
                       key="arrow_key_northwest", 
-                      on_click=self._park.user_step, 
-                      args=("northwest",))
+                      disabled=True)
             st.button("↑",
                       width=40, 
                       key="arrow_key_north", 
                       on_click=self._park.user_step, 
                       args=("north",), 
                       shortcut="W" if is_wasd_enabled else "ArrowUp")
-            st.button("↗", 
+            st.button("", 
                       width=40, 
                       key="arrow_key_northeast", 
-                      on_click=self._park.user_step, 
-                      args=("northeast",))
+                      disabled=True)
         with st.container(horizontal=True, gap="small"):
             st.button("←", 
                       width=40, 
@@ -277,22 +276,20 @@ class App:
                       args=("east",), 
                       shortcut="D" if is_wasd_enabled else "ArrowRight")
         with st.container(horizontal=True, gap="small"):
-            st.button("↙", 
+            st.button("", 
                       width=40, 
                       key="arrow_key_southwest", 
-                      on_click=self._park.user_step, 
-                      args=("southwest",))
+                      disabled=True)
             st.button("↓", 
                       width=40, 
                       key="arrow_key_south", 
                       on_click=self._park.user_step, 
                       args=("south",), 
                       shortcut="S" if is_wasd_enabled else "ArrowDown")
-            st.button("↘", 
+            st.button("", 
                       width=40, 
                       key="arrow_key_southeast", 
-                      on_click=self._park.user_step, 
-                      args=("southeast",))
+                      disabled=True)
 
     def inject_global_styles(self):
         """

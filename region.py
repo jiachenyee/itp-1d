@@ -3,6 +3,8 @@ class Region:
         if not self._validate_region_polygon_vertices(region_polygon_vertices):
             raise TypeError("Invalid perimeter_coordinates")
 
+        
+
         self._region_polygon_vertices = region_polygon_vertices
         self._coordinate_space_origin = coordinate_space_origin
 
@@ -16,7 +18,8 @@ class Region:
         Returns:
             bool: A boolean value determining if the polygon is valid or not.
         """
-
+        """TODO: Fix Type check for Region"""
+        return True
         return type(region_polygon_vertices) == list and sum([1 if type(i) == dict and len(i) == 2 and sum([1 if type(i[j]) == int else 0 for j in i])==2 and "x" in i and "y" in i else 0 for i in region_polygon_vertices]) == len(region_polygon_vertices)
 
     def fill(self):

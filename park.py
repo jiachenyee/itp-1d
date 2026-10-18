@@ -60,11 +60,11 @@ class Park:
     ]
     
     -1 -> user location
-    0 -> pathways
+    0 -> field
     100-200 -> attractions
     200-300 -> attraction borders
-    2 -> landmarks
-    3 -> entry points
+    2 -> pathways
+    3 -> selected_pathways 
     """
     def get_map_array(self):
         # 1. get the static version of the map - these are elements that wont change as the park progresses
@@ -109,8 +109,9 @@ class Park:
         selected_attraction = st.session_state.get("selected_attraction", None)
         
         user_location = "#3E62E5"
-        walkways = "#C7E9B0" if selected_attraction is None else "#6E8361"
-        landmarks = "#8FA1DF"
+        field = "#C7E9B0" if selected_attraction is None else "#6E8361"
+        pathways = "#FDC97CD6"
+        selected_pathways = "#FF9F10D5"
         black = "#000000"
 
         if selected_attraction is not None:
@@ -124,7 +125,7 @@ class Park:
                 (x.get_color(), x.get_border_color()) for x in _self._attractions
             ])
 
-        all_colors = [user_location, walkways, landmarks, black] + list(attractions) + [black] + list(attraction_borders)
+        all_colors = [user_location, field, pathways, selected_pathways] + list(attractions) + [black] + list(attraction_borders)
 
         boundaries = [-1.5, -0.5, 0.5, 1.5] + [99.5 + i for i in range(len(attractions) + 1)] + [199.5 + i for i in range(len(attractions) + 1)]
 
