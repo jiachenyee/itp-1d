@@ -41,6 +41,8 @@ class AttractionQueue:
         self._next_available_time = completion_time
 
     def get_wait_time(self):
+        if len(self._queue_tickets) == 0: return 0
+        
         # 1. get completion time of last item
         completion_time = self._queue_tickets[-1].get_completion_time()
 
