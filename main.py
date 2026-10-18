@@ -28,10 +28,12 @@ class App:
             for attraction_data in data["attractions"]:
                 attractions.append(Attraction.from_json(attraction_data))
         
-        return Park(attractions=attractions, landmarks=[])
+        return Park(attractions=attractions, pathway=[])
 
     def __init__(self):
         self.inject_global_styles()
+
+        self.new_map()
 
         st.write("""
         # emotional rollercoaster
@@ -110,8 +112,10 @@ class App:
 
     def _create_sidebar_column(self):
         search_query = st.text_input("Search", type='search', label_visibility="hidden", live=True)
+        option = st.selectbox("Sort by", ["Name", "Rating", "Distance"], label_visibility="visible")
 
-        search_results = self.filtered_attractions(search_query)
+        search_results = self.filtered_attractions(search_query, sort_option=option)
+
         selected_attraction = self.get_selected_attraction()
 
         total_height = 422.0
@@ -214,7 +218,7 @@ class App:
         else:
             st.session_state.selected_attraction = attraction
 
-    def filtered_attractions(self, search_query: str):
+    def filtered_attractions(self, search_query: str, sort_option: str = "Name"):
         """
         Perform a case-insensitive filter of attractions based on a search query
 
@@ -226,15 +230,22 @@ class App:
         Returns:
             list[Attraction]: A list of attractions matching the search query.
         """
-        if search_query == "":
-            return self._park._attractions
         
         attractions = []
-        for attraction in self._park._attractions:
-            if attraction.case_insensitive_contains(search_query):
-                attractions.append(attraction)
-        
-        return attractions
+        if search_query == "":
+            attractions = self._park._attractions
+        else:
+            for attraction in self._park._attractions:
+                if attraction.case_insensitive_contains(search_query):
+                    attractions.append(attraction)
+            print(sort_option)
+        if sort_option == "Rating":
+            return sorted(attractions, key=lambda x: x.get_rating(), reverse=True)
+        elif sort_option == "Distance":
+            user_position = self._park.get_user_position()
+            return sorted(attractions, key=lambda x: x.distance_to(user_position), reverse=False)
+        else:
+            return sorted(attractions, key=lambda x: x.get_name())
 
     def _create_arrow_keys(self):
         """

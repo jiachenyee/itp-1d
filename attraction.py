@@ -144,3 +144,19 @@ class Attraction(Region):
         darker = [int(channel * darkness) for channel in rgb]
 
         return "#{:02x}{:02x}{:02x}".format(*darker)
+
+    def distance_to(self, point: tuple[int, int]):
+        """
+        Calculate the distance from the attraction's entry point to a given point by using Pythagorean theorem.
+
+        Args:
+            point (tuple[int, int]): A tuple representing the (x, y) coordinates of the point.
+
+        Returns:
+            float: The distance between the attraction's entry point and the given point.
+        """
+
+        x_1, y_1 = self.get_entry_point()
+        x_2, y_2 = point
+
+        return ((x_1 - x_2)**2 + (y_1 - y_2)**2)**0.5
