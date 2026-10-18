@@ -33,6 +33,8 @@ class App:
     def __init__(self):
         self.inject_global_styles()
 
+        self.new_map()
+
         st.write("""
         # emotional rollercoaster
         navigate around the ups and downs!!!!!

@@ -8,7 +8,7 @@ import numpy as np
 from typing import Literal
 
 from attraction import *
-from landmark import *
+from pathway import *
 
 Direction = Literal["north", "northeast", "east", "southeast", "south", "southwest", "west", "northwest"]
 
@@ -16,12 +16,12 @@ Direction = Literal["north", "northeast", "east", "southeast", "south", "southwe
 class Park:
 
     # Initialize the Park object with a list of Attraction and Landmark objects, and optional rows and columns
-    def __init__(self, attractions: list[Attraction], landmarks: list[Landmark], rows:int=67, columns:int=67):
+    def __init__(self, attractions: list[Attraction], pathway: list[Pathway], rows:int=67, columns:int=67):
         self._static_map = None
         self._rows = rows
         self._columns = columns
         self._attractions = attractions
-        self._landmarks = landmarks
+        self._pathway = pathway
 
     # Getters for the list of Attraction objects
     def get_attractions(self):
