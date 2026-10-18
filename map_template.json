@@ -641,7 +641,7 @@
     {
       "name": "Evelyn's Escape Room",
       "emoji": "\ud83d\udddd\ufe0f",
-      "description": "sample text description long long description",
+      "description": "Try and escape from Evelyn's Escape Room, which was inspired from the scare houses at Halloween Horror nights, as rich people take advantage of human anthrophy",
       "region_polygon_vertices": [
         {
           "x": 4,
@@ -831,7 +831,7 @@
     {
       "name": "Daniel's Dojo",
       "emoji": "\ud83e\udd4b",
-      "description": "sample text description long long description",
+      "description": "Walk into Daniel's Dojo, but beware, you do not want to pick a fight with this sensei.",
       "region_polygon_vertices": [
         {
           "x": 2,
@@ -974,7 +974,7 @@
     {
       "name": "Shawndy's Sanctuary",
       "emoji": "\ud83c\udf3f",
-      "description": "sample text description long long description",
+      "description": "Step into Shawndy's Sanctuary where you get to explore inner peace and go through slides without knowing what is going on. It trains your patience and really sets the standard.",
       "region_polygon_vertices": [
         {
           "x": 2,
@@ -1049,7 +1049,7 @@
   ],
   "pathways": [
     [
-      {
+        {
         "x": 33,
         "y": 23
       },
