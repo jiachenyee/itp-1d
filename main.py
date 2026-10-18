@@ -1,3 +1,4 @@
+from datetime import datetime
 import streamlit as st
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -5,6 +6,7 @@ import numpy as np
 
 from attraction import *
 from park import *
+from attractionqueue import *
 
 import json
 
@@ -160,7 +162,25 @@ class App:
                 rating_latest = st.feedback(options="stars", key="attraction_rating")
                 if rating_latest is not None:
                     st.button("submit rating", on_click=selected_attraction.add_rating, args=(rating_latest+1,))   
-                st.button("navigate", icon="🧭")
+
+                queue: AttractionQueue = selected_attraction.get_queue()
+                queue_length = len(queue.get_active_tickets())
+                st.write(f"""
+                ---
+
+                **queue**
+                
+                there {"are" if queue_length != 1 else "is"} {queue_length} in queue.
+                """)                
+
+                lhs, rhs = st.columns(2)
+                with lhs:
+                    if st.button("join"):
+                        self.show_queue_popup(selected_attraction)
+
+                with rhs:
+                    if st.button("status"):
+                        self.show_queue_status_popup(selected_attraction)
 
     def _create_attraction_button(self, attraction: Attraction):
         """
@@ -316,6 +336,61 @@ class App:
                       width=40, 
                       key="arrow_key_southeast", 
                       disabled=True)
+
+    @st.dialog("Join Queue")
+    def show_queue_popup(self, attraction: Attraction):
+        st.write(f"""
+        ### {attraction.get_name()}
+        Name
+        """)
+
+        name = st.text_input("Name")
+
+        if st.button("Submit"):
+            queue: AttractionQueue = attraction.get_queue()
+            queue.enqueue(name)
+            st.rerun()
+
+    def _create_ticket_row(self, ticket: QueueTicket):
+        completion_time = ticket.get_completion_time().strftime("%I:%M:%S %p")
+        serving_time = ticket.get_serving_time().strftime("%I:%M:%S %p")
+        with st.container(border=True):
+            st.write(f"**{ticket.get_username()}**\n\nfrom {serving_time} - {completion_time}")
+
+    @st.dialog("Queue Status")
+    def show_queue_status_popup(self, attraction: Attraction):
+        # 1. get the queue from the attraction
+        queue = attraction.get_queue()
+
+        # 2. create a header with the title the display the queue's estimated wait time
+        st.write(f"""
+            ### {attraction.get_name()}
+            estimated wait time: {queue.get_wait_time_string()}
+            """)
+
+        # 3. extract the tickets, use copy it because this function mutates the tickets to 
+        #    render it, but we dont want to mutate the underlying array within AttractionQueue
+        tickets = queue.get_active_tickets().copy()
+
+        # 4. show empty state if there are no tickets
+        if len(tickets) == 0:
+            st.write("looks like there's no one in line.")
+        else:
+            # 5. otherwise, if there are tickets in progress, show in a different section
+            if tickets[0].get_state() == "IN PROGRESS":
+                st.write("🟢 currently being served")
+                self._create_ticket_row(tickets[0])
+                tickets.pop(0)
+
+            # 6. then show the other tickets waiting in line here
+            if len(tickets) != 0:
+                st.write("🟡 waiting in line")
+                with st.container(border=True):
+                    for ticket in tickets:
+                        self._create_ticket_row(ticket)
+        
+        if st.button("Done"):
+            st.rerun()
 
     def inject_global_styles(self):
         """

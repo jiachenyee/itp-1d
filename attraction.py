@@ -1,6 +1,7 @@
 from region import Region
 import json
 import streamlit as st
+from attractionqueue import AttractionQueue 
 
 # Create object Attraction, taking a Region as parameter
 class Attraction(Region):
@@ -27,6 +28,7 @@ class Attraction(Region):
         self._color = color
         self._border_color = self.darken_hex(color)
         self._rating = rating
+        self._queue = AttractionQueue(per_person_wait_time_s=20.0)
 
     @staticmethod
     def from_json(json: dict):
@@ -71,6 +73,9 @@ class Attraction(Region):
     # Getters for the entry point of the Attraction object
     def get_entry_point(self):
         return (self._entry_point[0] + self._coordinate_space_origin[0], self._entry_point[1] + self._coordinate_space_origin[1])
+
+    def get_queue(self): 
+        return self._queue
 
     def get_raw_entry_point(self):
         return self._entry_point
