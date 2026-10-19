@@ -18,9 +18,8 @@ class Region:
         Returns:
             bool: A boolean value determining if the polygon is valid or not.
         """
-        """TODO: Fix Type check for Region"""
-        return True
-        return type(region_polygon_vertices) == list and sum([1 if type(i) == dict and len(i) == 2 and sum([1 if type(i[j]) == int else 0 for j in i])==2 and "x" in i and "y" in i else 0 for i in region_polygon_vertices]) == len(region_polygon_vertices)
+
+        return (type(region_polygon_vertices)==list) and (sum([1 if type(i)==tuple and len(i)==2 and type(i[0])==int and type(i[1])==int else 0 for i in region_polygon_vertices]) == len(region_polygon_vertices))
 
     def fill(self):
         """
