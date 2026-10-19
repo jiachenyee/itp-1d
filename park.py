@@ -12,34 +12,34 @@ from pathway import *
 
 Direction = Literal["north", "northeast", "east", "southeast", "south", "southwest", "west", "northwest"]
 
-# Create object Park, taking a list of Attraction and Landmark objects as parameters
+# Create object Park, taking a list of Attraction and Pathways objects as parameters
 class Park:
 
-    # Initialize the Park object with a list of Attraction and Landmark objects, and optional rows and columns
+    # Initialize the Park object with a list of Attraction and Pathways objects, and optional rows and columns
     def __init__(self, attractions: list[Attraction], pathway: list[Pathway], rows:int=67, columns:int=67):
         self._static_map = None
         self._rows = rows
         self._columns = columns
         self._attractions = attractions
-        self._pathway = pathway
+        self._pathways = pathway
 
     # Getters for the list of Attraction objects
     def get_attractions(self):
         return self._attractions
     
-    # Getters for the list of Landmark objects
+    # Getters for the list of Pathways objects
     def get_pathways(self):
         return self._pathway
 
-    # Getters for all coordinates of the Attraction and Landmark objects in the Park object
+    # Getters for all coordinates of the Attraction and Pathways objects in the Park object
     """
-    retrieves all the coordinates for both attractions and landmarks
+    retrieves all the coordinates for both attractions and pathways
     """
     def get_all_coordinates(self):
-        return self.get_all_coordinates_for_region(self._attractions) # + self.get_all_coordinates_for_region(self._landmarks)
+        return self.get_all_coordinates_for_region(self._attractions) # + self.get_all_coordinates_for_region(self._pathways)
 
     """
-    retrieves all the coordinates for either attractions or landmarks
+    retrieves all the coordinates for either attractions or pathways
     """
     def get_all_coordinates_for_region(self, regions):
         region_coordinates = []
@@ -63,8 +63,8 @@ class Park:
     0 -> field
     100-200 -> attractions
     200-300 -> attraction borders
-    2 -> pathways
-    3 -> selected_pathways 
+    1 -> pathways
+    2 -> selected_pathways 
     """
     def get_map_array(self):
         # 1. get the static version of the map - these are elements that wont change as the park progresses
@@ -95,9 +95,9 @@ class Park:
             for coord in perimeter_coordinates:
                 data[coord[1]][coord[0]] = 200 + index
     
-        # 4. repeat for landmarks
-        # for coord in self.get_all_coordinates_for_region(self._landmarks):
-        #     data[coord[1]][coord[0]] = 1
+        # 4. repeat for pathways
+        for coord in self.get_all_coordinates_for_region(self._pathways):
+            data[coord[1]][coord[0]] = 1
 
         # 5. assign the static map to the cache
         self._static_map = data

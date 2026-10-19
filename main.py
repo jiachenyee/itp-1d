@@ -44,8 +44,12 @@ class App:
         attractions = []
         for attraction_data in data["attractions"]:
             attractions.append(Attraction.from_json(attraction_data))
+
+        pathways = []
+        for pathway in data["pathways"]:
+            pathways.append(Pathway.from_json(pathway))
         
-        return Park(attractions=attractions, pathway=[])
+        return Park(attractions=attractions, pathway=pathways)
 
     def __init__(self):
         self.inject_global_styles()
