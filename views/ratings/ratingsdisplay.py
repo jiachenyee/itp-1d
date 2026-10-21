@@ -1,0 +1,30 @@
+from views.view import View
+from attraction import Attraction
+
+from controllers.park_controller import ParkController
+
+import streamlit as st
+
+from views.foundations import *
+from views.stacks import *
+from views.conditional import *
+from views.rawview import *
+
+class RatingsDisplay(View):
+    def __init__(self, attraction: Attraction, controller: ParkController) -> None:
+        super().__init__()
+
+        self._attraction = attraction
+        self._controller = controller
+
+    def render(self) -> None:
+        attraction_rating: int | None = st.session_state.get("attraction_rating", None)
+
+        VStack([
+            Text(f"Rating: {self._attraction.get_rating():.1f}/5.0"),
+            RawView(st.feedback, options="stars", key="attraction_rating"),
+            Conditional(attraction_rating is not None, 
+                        if_true=lambda:Button("submit rating", 
+                                              on_click=self._controller.add_rating, 
+                                              args=(self._attraction, attraction_rating+1,))) # pyright: ignore
+        ]).render()

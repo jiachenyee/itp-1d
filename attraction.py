@@ -1,7 +1,7 @@
 from region import Region
 import json
 import streamlit as st
-from attractionqueue import AttractionQueue 
+from models.attractionqueue import AttractionQueue
 
 # Create object Attraction, taking a Region as parameter
 class Attraction(Region):
@@ -74,7 +74,7 @@ class Attraction(Region):
     def get_entry_point(self):
         return (self._entry_point[0] + self._coordinate_space_origin[0], self._entry_point[1] + self._coordinate_space_origin[1])
 
-    def get_queue(self): 
+    def get_queue(self) -> AttractionQueue: 
         return self._queue
 
     def get_raw_entry_point(self):
@@ -115,11 +115,7 @@ class Attraction(Region):
         
         with open("map.json", "w", encoding="utf-8") as file:
             json.dump(data_new, file, indent=4)
-
-        if new_rating>=3:
-            st.balloons()
-        else:
-            st.snow()
+            
         st.session_state.attraction_rating = None;
 
     def case_insensitive_contains(self, query: str):

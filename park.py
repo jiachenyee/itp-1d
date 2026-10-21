@@ -1,16 +1,13 @@
 import streamlit as st
 
-import matplotlib.pyplot as plt
-from matplotlib.colors import ListedColormap, BoundaryNorm
-
-import numpy as np
-
 from typing import Literal
 
 from attraction import *
 from pathway import *
 
-Direction = Literal["north", "northeast", "east", "southeast", "south", "southwest", "west", "northwest"]
+import numpy as np
+
+DIRECTION = Literal["north", "northeast", "east", "southeast", "south", "southwest", "west", "northwest"]
 
 # Create object Park, taking a list of Attraction and Pathways objects as parameters
 class Park:
@@ -29,26 +26,7 @@ class Park:
     
     # Getters for the list of Pathways objects
     def get_pathways(self):
-        return self._pathway
-
-    # Getters for all coordinates of the Attraction and Pathways objects in the Park object
-    """
-    retrieves all the coordinates for both attractions and pathways
-    """
-    def get_all_coordinates(self):
-        return self.get_all_coordinates_for_region(self._attractions) # + self.get_all_coordinates_for_region(self._pathways)
-
-    """
-    retrieves all the coordinates for either attractions or pathways
-    """
-    def get_all_coordinates_for_region(self, regions):
-        region_coordinates = []
-
-        # Loop through each region in the list of regions and fill the coordinates of the region
-        for region in regions:
-            region_coordinates += region.fill()
-
-        return region_coordinates
+        return self._pathways
 
     """
     returns a numpy 2d array of the park's layout
@@ -105,74 +83,24 @@ class Park:
         # 6. return it back!
         return data
 
-    def generate_colors(_self):
-        selected_attraction = st.session_state.get("selected_attraction", None)
-        
-        user_location = "#3E62E5"
-        field = "#C7E9B0" if selected_attraction is None else "#6E8361"
-        pathways = "#FDC97CD6"
-        selected_pathways = "#FF9F10D5"
-        black = "#000000"
-
-        if selected_attraction is not None:
-            attractions, attraction_borders = zip(*[
-                (x.get_color(), x.get_border_color())
-                if x == selected_attraction else ("#00000067", "#00000067") 
-                for x in _self._attractions
-            ])
-        else:
-            attractions, attraction_borders = zip(*[
-                (x.get_color(), x.get_border_color()) for x in _self._attractions
-            ])
-
-        all_colors = [user_location, field, pathways, selected_pathways] + list(attractions) + [black] + list(attraction_borders)
-
-        boundaries = [-1.5, -0.5, 0.5, 1.5] + [99.5 + i for i in range(len(attractions) + 1)] + [199.5 + i for i in range(len(attractions) + 1)]
-
-        return (all_colors, boundaries)
+    # Getters for all coordinates of the Attraction and Pathways objects in the Park object
+    """
+    retrieves all the coordinates for both attractions and pathways
+    """
+    def get_all_coordinates(self):
+        return self.get_all_coordinates_for_region(self._attractions) # + self.get_all_coordinates_for_region(self._pathways)
 
     """
-    displays a map of the Park object using matplotlib
+    retrieves all the coordinates for either attractions or pathways
     """
-    def get_map(self):
-        # 1. define colors
-        colors, boundary = self.generate_colors()
+    def get_all_coordinates_for_region(self, regions):
+        region_coordinates = []
 
-        # 3. define the boundaries -- this just helps with the color rendering
-        boundary_norm = BoundaryNorm(
-            boundaries=boundary,
-            ncolors=len(colors)
-        )
+        # Loop through each region in the list of regions and fill the coordinates of the region
+        for region in regions:
+            region_coordinates += region.fill()
 
-        # 4. fetch the data
-        data = self.get_map_array()
-
-        # 5. create a plot where each cell's size is 10x10
-        fig, ax = plt.subplots(
-            figsize=(3, 3),
-            dpi=300
-        )
-
-        # 6. make the graph with the data, color map, boundary, and origin set to bottom left
-        ax.imshow(
-            data,
-            cmap=ListedColormap(colors),
-            norm=boundary_norm,
-            interpolation="nearest",
-            origin="lower"
-        )
-
-        fig.subplots_adjust(
-            left=0,
-            right=1,
-            bottom=0,
-            top=1
-        )
-
-        # 7. remove the axis / annotations there so it looks like a cohesive map
-        ax.axis("off")
-
-        return fig
+        return region_coordinates
 
     def get_user_click_position(self):
         """
@@ -218,12 +146,12 @@ class Park:
 
         st.session_state.user_position = position
 
-    def user_step(self, direction: Direction, steps: int = 1):
+    def user_step(self, direction: DIRECTION, steps: int = 1):
         """
         Get the current user's position
     
         Args:
-            direction (Direction): Direction to move.
+            direction (DIRECTION): Direction to move.
             steps (int): Number of steps to take in the direction.
         """
         translation = [0, 0]
