@@ -6,7 +6,7 @@ from views.foundations import *
 from views.stacks import *
 
 class SidebarTitleView(View):
-    def __init__(self, title: str, on_dismiss: Callable[[], None]) -> None:
+    def __init__(self, title: str | None, on_dismiss: Callable[[], None] | None) -> None:
         super().__init__()
         self._title = title
         self._on_dismiss = on_dismiss

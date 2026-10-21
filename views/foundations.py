@@ -1,10 +1,9 @@
 from views.view import View
 from typing import Callable, Literal, Any
 
-import streamlit as st
+from streamlit.elements.lib.layout_utils import Width
 
-BUTTON_TYPE = Literal["primary", "secondary", "tertiary"]
-POSSIBLE_WIDTH = Literal["content", "stretch"]
+import streamlit as st
 
 class Text(View):
     def __init__(self, markdown: str) -> None:
@@ -28,11 +27,11 @@ class Button(View):
         label: str = "",
         key: str | None = None,
         on_click: Callable[..., None] | None = None,
-        type: BUTTON_TYPE = "secondary",
+        type: Literal["primary", "secondary", "tertiary"] = "secondary",
         icon: str | None = None,
         disabled: bool = False,
         use_container_width: bool = False,
-        width: POSSIBLE_WIDTH | int = "content",
+        width: Width = "content",
         shortcut: str | None = None,
         args: tuple[Any, ...] = (),
         kwargs: dict[str, Any] | None = None,
@@ -42,11 +41,11 @@ class Button(View):
         self._label = label
         self._key = key
         self._on_click = on_click
-        self._type = type
+        self._type: Literal["primary", "secondary", "tertiary"] = type
         self._icon = icon
         self._disabled = disabled
         self._use_container_width = use_container_width
-        self._width = width
+        self._width: Width = width
         self._shortcut = shortcut
         self._args = args
         self._kwargs = kwargs if kwargs is not None else {}

@@ -3,8 +3,12 @@ import streamlit as st
 
 from views.foundations import *
 
+from collections.abc import Sequence
+
+from streamlit.elements.lib.layout_utils import Width, Gap, VerticalAlignment
+
 class Group(View):
-    def __init__(self, contents: list[View], key: str | None = None) -> None:
+    def __init__(self, contents: Sequence[View], key: str | None = None) -> None:
         super().__init__()
 
         self._key = key
@@ -16,13 +20,17 @@ class Group(View):
                 view.render()
 
 class HStack(View):
-    def __init__(self, contents: list[View], columns: list[float] | None = None, gap: Gap | None = None, vertical_alignment: str = "top") -> None:
+    def __init__(self, 
+                 contents: Sequence[View], 
+                 columns: list[float] | None = None, 
+                 gap: Gap = "small", 
+                 vertical_alignment: Literal["top", "center", "bottom"] = "top") -> None:
         super().__init__()
 
         self._columns = columns
         self._contents = contents
-        self._gap = gap
-        self._vertical_alignment = vertical_alignment
+        self._gap: Gap = gap
+        self._vertical_alignment: Literal["top", "center", "bottom"] = vertical_alignment
 
     def render(self) -> None:
         if self._columns == None or len(self._columns) == 0:
@@ -37,12 +45,12 @@ class HStack(View):
                     self._contents[i].render()
 
 class VStack(View):
-    def __init__(self, contents: list[View], gap: Gap | None = None, height: POSSIBLE_WIDTH | int = "content") -> None:
+    def __init__(self, contents: Sequence[View], gap: Gap = "small", height: Width = "content") -> None:
         super().__init__()
 
         self._contents = contents
-        self._gap = gap
-        self._height: POSSIBLE_WIDTH | int = height
+        self._gap: Gap = gap
+        self._height: Width = height
 
     def render(self) -> None:
         with st.container(horizontal=False, height=self._height, gap=self._gap):

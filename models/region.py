@@ -1,5 +1,7 @@
 class Region:
-    def __init__(self, region_polygon_vertices, coordinate_space_origin=(0, 0)):
+    def __init__(self,
+                 region_polygon_vertices: list[tuple[int, int]], 
+                 coordinate_space_origin: tuple[int, int]=(0, 0)):
         if not self._validate_region_polygon_vertices(region_polygon_vertices):
             raise TypeError("Invalid perimeter_coordinates")
 

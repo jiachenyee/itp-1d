@@ -33,7 +33,7 @@ class ParkMapClickHandler(View):
         Create click handler for the map.
         """
     
-        component = st.components.v2.component(
+        component = st.components.v2.component( # pyright: ignore
             name="theme_park_click",
             html="""<div id="area"></div>""",
             css="""
@@ -69,8 +69,9 @@ class ParkMapClickHandler(View):
     
             click_data = st.session_state["theme_park_click"]["click"] if "theme_park_click" in st.session_state and "click" in st.session_state["theme_park_click"] else None
             if click_data:
-                self._park.set_user_click_position((click_data["x"]//10, click_data["y"]//10))
-                content_at_point = self._park._get_static_map()[int(self._park.get_user_click_position()[1])][int(self._park.get_user_click_position()[0])]
+                user_click_position = (click_data["x"]//10, click_data["y"]//10)
+                self._park.set_user_click_position(user_click_position)
+                content_at_point = self._park._get_static_map()[int(user_click_position[1])][int(user_click_position[0])]
     
                 selected_attraction = self._park.get_attractions()[(content_at_point - 100)%100] if content_at_point >= 100 else None
                 self._on_select(selected_attraction if selected_attraction else None)

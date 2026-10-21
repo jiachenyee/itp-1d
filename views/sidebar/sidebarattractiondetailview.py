@@ -27,6 +27,8 @@ class SidebarAttractionDetailView(View):
         self._controller = controller
 
     def render(self) -> None:
+        if self._attraction == None: return
+        
         VStack(height=int(self._total_height * 0.7), 
                gap="xxsmall", 
                contents=[

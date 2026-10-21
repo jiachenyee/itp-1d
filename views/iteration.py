@@ -6,6 +6,8 @@ from typing import TypeVar, Generic
 
 from views.foundations import *
 
+from streamlit.elements.lib.layout_utils import Width, Gap
+
 C = TypeVar('C')
 
 class ForEach(View, Generic[C]):
@@ -22,15 +24,15 @@ class ForEach(View, Generic[C]):
 class List(View, Generic[C]):
     def __init__(self, collection: list[C], 
                  transformation: Callable[[C], View], 
-                 gap: Gap | None = None, 
-                 height: POSSIBLE_WIDTH | int = "content") -> None:
+                 gap: Gap = "small", 
+                 height: Width = "content") -> None:
         super().__init__()
 
         self._collection = collection
         self._transformation = transformation
 
-        self._gap = gap
-        self._height: POSSIBLE_WIDTH | int = height
+        self._gap: Gap = gap
+        self._height: Width = height
 
     def render(self) -> None:
         with st.container(horizontal=False, height=self._height, gap=self._gap):

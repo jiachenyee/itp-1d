@@ -51,11 +51,11 @@ class Attraction(Region):
         return Attraction(name, emoji, description, region_polygon_vertices, entry_point, coordinate_space_origin, color, rating)
 
     # Getters for the name of the Attraction object
-    def get_name(self):
+    def get_name(self) -> str:
         return self._name
     
     # Getters for the color of the Attraction object
-    def get_color(self):
+    def get_color(self) -> str:
         return self._color
 
     # Getters for the border color of the Attraction object
@@ -63,11 +63,11 @@ class Attraction(Region):
         return self._border_color
     
     # Getters for the emoji of the Attraction object
-    def get_emoji(self):
+    def get_emoji(self) -> str:
         return self._emoji
     
     # Getters for the description of the Attraction object
-    def get_description(self):
+    def get_description(self) -> str:
         return self._description
     
     # Getters for the entry point of the Attraction object
