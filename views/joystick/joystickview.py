@@ -1,7 +1,7 @@
 from views.view import View
 import streamlit as st
 
-from park import *
+from models.park import *
 from views.stacks import *
 from views.joystick.joystickbuttonview import JoystickButtonView
 

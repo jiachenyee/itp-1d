@@ -1,8 +1,8 @@
 import json
 import streamlit as st
-from park import Park
-from attraction import Attraction
-from pathway import Pathway
+from models.park import Park
+from models.attraction import Attraction
+from models.pathway import Pathway
 
 class MapImporter:
     @staticmethod

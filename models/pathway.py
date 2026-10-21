@@ -1,4 +1,4 @@
-from region import Region
+from models.region import Region
 
 # Create object Pathways, taking a Region as parameter
 class Pathway(Region):

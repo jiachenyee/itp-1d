@@ -1,6 +1,6 @@
 from views.view import View
 
-from park import DIRECTION
+from models.park import DIRECTION
 
 from typing import Callable
 

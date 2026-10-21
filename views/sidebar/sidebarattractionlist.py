@@ -7,7 +7,7 @@ from views.stacks import *
 from views.foundations import Text
 from views.sidebar.sidebarattractionbutton import SidebarAttractionButton
 
-from attraction import Attraction
+from models.attraction import Attraction
 
 from typing import Callable
 
@@ -32,8 +32,8 @@ class SidebarAttractionList(View):
             Conditional(len(self._search_results) == 0,
                         if_true=lambda:Text(f"🔍\n\n**no results for \"{self._search_query}\"**\n\ncheck the spelling or try a new search."),
                         if_false=lambda:List(collection=self._search_results, 
-                                      transformation=lambda attr : SidebarAttractionButton(attraction=attr, 
-                                                                                           selected_attraction=self._selected_attraction,
-                                                                                           on_select=self._on_select))
+                                             transformation=lambda attr : SidebarAttractionButton(attraction=attr, 
+                                                                                                  selected_attraction=self._selected_attraction,
+                                                                                                  on_select=self._on_select))
                         )
         ]).render()

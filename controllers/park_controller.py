@@ -1,5 +1,5 @@
-from park import Park
-from attraction import Attraction
+from models.park import Park
+from models.attraction import Attraction
 
 import streamlit as st
 

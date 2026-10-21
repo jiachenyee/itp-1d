@@ -2,8 +2,8 @@ import streamlit as st
 
 from typing import Literal
 
-from attraction import *
-from pathway import *
+from models.attraction import *
+from models.pathway import *
 
 import numpy as np
 

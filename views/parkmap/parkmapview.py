@@ -2,7 +2,7 @@ import matplotlib.pyplot as plt
 from matplotlib.colors import ListedColormap, BoundaryNorm
 
 from views.view import View
-from park import Park
+from models.park import Park
 
 import streamlit as st
 

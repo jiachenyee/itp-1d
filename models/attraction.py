@@ -1,4 +1,4 @@
-from region import Region
+from models.region import Region
 import json
 import streamlit as st
 from models.attractionqueue import AttractionQueue

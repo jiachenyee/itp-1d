@@ -1,5 +1,5 @@
 from views.view import View
-from attraction import Attraction
+from models.attraction import Attraction
 
 from views.foundations import *
 

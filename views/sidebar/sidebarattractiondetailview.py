@@ -11,7 +11,7 @@ from views.sidebar.sidebartitleview import SidebarTitleView
 from views.ratings.ratingsdisplay import RatingsDisplay
 from views.queue.queueview import QueueView
 
-from attraction import Attraction
+from models.attraction import Attraction
 
 class SidebarAttractionDetailView(View):
     def __init__(self, 

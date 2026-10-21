@@ -1,6 +1,6 @@
 from views.view import View
-from park import Park
-from attraction import Attraction
+from models.park import Park
+from models.attraction import Attraction
 
 from typing import Callable
 

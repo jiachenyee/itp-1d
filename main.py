@@ -18,7 +18,7 @@ class App:
         self._park = mapimporter.MapImporter.load_park()
         st.session_state.park_controller = ParkController(park=self._park)
 
-        VStack(gap="small", contents=[
+        body = VStack(gap="small", contents=[
             Text("""
                 # emotional rollercoaster
                 navigate around the ups and downs!!!!!
@@ -31,7 +31,9 @@ class App:
                        SidebarView(park_controller=st.session_state.park_controller)
                    ]),
             JoystickView(park=self._park)
-        ]).render()
+        ])
+        
+        body.render()
 
     def inject_global_styles(self):
         """
