@@ -17,10 +17,6 @@ class ParkMapView(View):
 
         self._park = park
 
-        # Create a variable to store a static version of the park. 
-        # This prevents us from re-computing the map if not needed.
-        self._static_map = None
-
     def render(self):
         # 1. Get the matplotlib figure of the map
         fig = self.get_map()
