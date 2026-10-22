@@ -41,10 +41,10 @@ class SidebarView(View):
                                   selected_attraction=selected_attraction, 
                                   search_results=search_results, 
                                   on_select=self._park_controller.set_selected_attraction),
-            Conditional(selected_attraction != None, 
-                        if_true=lambda:SidebarAttractionDetailView(total_height=total_height, 
-                                                                   selected_attraction=selected_attraction, 
-                                                                   controller=self._park_controller,
-                                                                   on_dismiss=self._park_controller.deselect_attraction)
-                        )
+            If(selected_attraction != None, 
+               lambda:SidebarAttractionDetailView(total_height=total_height, 
+                                                  selected_attraction=selected_attraction, 
+                                                  controller=self._park_controller,
+                                                  on_dismiss=self._park_controller.deselect_attraction)
+            )
         ]).render()

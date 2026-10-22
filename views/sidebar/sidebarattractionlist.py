@@ -43,11 +43,11 @@ class SidebarAttractionList(View):
 
     def make(self):
         return VStack(gap="xxsmall", height=self._height, contents=[
-            Conditional(len(self._search_results) == 0,
-                        if_true=lambda:Text(f"🔍\n\n**no results for \"{self._search_query}\"**\n\ncheck the spelling or try a new search."),
-                        if_false=lambda:List(collection=self._search_results, 
-                                             transformation=lambda attr : SidebarAttractionButton(attraction=attr, 
-                                                                                                  selected_attraction=self._selected_attraction,
-                                                                                                  on_select=self._on_select))
-                        )
+            If(len(self._search_results) == 0,
+               if_true=lambda:Text(f"🔍\n\n**no results for \"{self._search_query}\"**\n\ncheck the spelling or try a new search."),
+               if_false=lambda:List(collection=self._search_results, 
+                                    transformation=lambda attr : SidebarAttractionButton(attraction=attr, 
+                                                                                         selected_attraction=self._selected_attraction,
+                                                                                         on_select=self._on_select))
+               )
         ])

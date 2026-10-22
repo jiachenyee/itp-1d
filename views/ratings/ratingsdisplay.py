@@ -34,8 +34,8 @@ class RatingsDisplay(View):
         return VStack([
             Text(f"Rating: {self._attraction.get_rating():.1f}/5.0"),
             RawView(st.feedback, options="stars", key="attraction_rating"),
-            Conditional(attraction_rating is not None, 
-                        if_true=lambda:Button("submit rating", 
-                                              on_click=self._controller.add_rating, 
-                                              args=(self._attraction, attraction_rating+1,))) # pyright: ignore
+            If(attraction_rating is not None, 
+               lambda:Button("submit rating", 
+                             on_click=self._controller.add_rating, 
+                             args=(self._attraction, attraction_rating+1,))) # pyright: ignore
         ])

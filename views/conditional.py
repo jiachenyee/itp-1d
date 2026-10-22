@@ -3,7 +3,7 @@ import streamlit as st
 
 from typing import Callable
 
-class Conditional(View):
+class If(View):
     """
     Conditionally render a view based on a condition.
     """
