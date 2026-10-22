@@ -6,6 +6,15 @@ from views.foundations import *
 from views.stacks import *
 
 class SidebarTitleView(View):
+    """
+    Displays the title and dismiss button horizontally
+
+    ## Interface
+    ```
+    [Text: Title]       [Button: X]
+    ```
+    """
+
     def __init__(self, title: str | None, on_dismiss: Callable[[], None] | None) -> None:
         super().__init__()
         self._title = title

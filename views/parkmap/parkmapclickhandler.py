@@ -7,6 +7,10 @@ from typing import Callable
 import streamlit as st
 
 class ParkMapClickHandler(View):
+    """
+    Create click handler layer for park map.
+    """
+    
     def __init__(self, park: Park, on_select: Callable[[Attraction | None], None]) -> None:
         super().__init__()
 

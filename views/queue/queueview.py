@@ -11,6 +11,19 @@ from views.queue.joinqueuebutton import JoinQueueButton
 import streamlit as st
 
 class QueueView(View):
+    """
+    Create the view to show the queue buttons and information.
+
+    ## Interface
+    ```
+    ---
+    Text: Queue (title)
+    Text: There is/are x in queue.
+
+    [Button: Join] [Button: Status]
+    ```
+    """
+
     def __init__(self, attraction: Attraction) -> None:
         super().__init__()
 

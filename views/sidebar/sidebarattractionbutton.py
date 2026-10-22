@@ -6,6 +6,12 @@ from views.foundations import *
 from typing import Callable
 
 class SidebarAttractionButton(View):
+    """
+    Create each individual button that represent an Attraction in the sidebar. 
+    
+    This button also changes state when it is the selected attraction with a more highlighted prominent style.
+    """
+
     def __init__(self, attraction: Attraction, selected_attraction: Attraction | None, on_select: Callable[[Attraction, bool], None]) -> None:
         super().__init__()
 

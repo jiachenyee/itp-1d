@@ -5,6 +5,9 @@ from models.attractionqueue import QueueTicket
 import streamlit as st
 
 class QueueStatusButton(View):
+    """
+    Creates the queue status button, along with the queue status popup.
+    """
     def __init__(self, attraction: Attraction) -> None:
         super().__init__()
 
@@ -16,6 +19,10 @@ class QueueStatusButton(View):
 
     @st.dialog("Queue Status")
     def show_queue_status_popup(self):
+        """
+        Create the popup to show the queue status on screen.
+        """
+
         # 1. get the queue from the attraction
         queue = self._attraction.get_queue()
 
@@ -39,18 +46,24 @@ class QueueStatusButton(View):
                 self._create_ticket_row(tickets[0])
                 tickets.pop(0)
 
-            # 6. then show the other tickets waiting in line here
+            # 5.1. then show the other tickets waiting in line here
             if len(tickets) != 0:
                 st.write("🟡 waiting in line")
                 with st.container(border=True):
                     for ticket in tickets:
                         self._create_ticket_row(ticket)
-        
+
+        # 6. Create a done button to dismiss this
         if st.button("done"):
             st.rerun()
 
     def _create_ticket_row(self, ticket: QueueTicket):
+        """
+        Create each individual row for the queue ticket details
+        """
+
         completion_time = ticket.get_completion_time().strftime("%I:%M:%S %p")
         serving_time = ticket.get_serving_time().strftime("%I:%M:%S %p")
+        
         with st.container(border=True):
             st.write(f"**{ticket.get_username()}**\n\nfrom {serving_time} - {completion_time}")

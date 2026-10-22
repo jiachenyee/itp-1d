@@ -2,6 +2,10 @@ from typing import Any, Callable
 from views.view import View
 
 class RawView(View):
+    """
+    Create a streamlit injectable view
+    """
+    
     def __init__(self,
                  component: Callable[..., Any],
                  *args: Any,

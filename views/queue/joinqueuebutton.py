@@ -5,6 +5,10 @@ from models.attractionqueue import AttractionQueue
 import streamlit as st
 
 class JoinQueueButton(View):
+    """
+    Creates the Join Queue button, along with the join queue popup
+    """
+    
     def __init__(self, attraction: Attraction) -> None:
         super().__init__()
 

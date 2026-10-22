@@ -14,9 +14,10 @@ class RatingsDisplay(View):
     """
     Displays the ratings title, shows the ratings stars counter, and a submit button if a rating is set.
 
+    ## Interface
     ```
-    Rating: 3.5 / 5
-    ⭐️⭐️⭐️⭐️⭐️
+    Text: Rating: 3.5 / 5
+    st.feedback: ⭐️⭐️⭐️⭐️⭐️
     if attraction_rating != None:
         Button("submit rating")
     ```

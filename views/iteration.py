@@ -11,6 +11,10 @@ from streamlit.elements.lib.layout_utils import Width, Gap
 C = TypeVar('C')
 
 class ForEach(View, Generic[C]):
+    """
+    Create a ForEach that iterates through a list and transforms it
+    """
+
     def __init__(self, collection: list[C], transformation: Callable[[C], View]) -> None:
         super().__init__()
 
@@ -22,6 +26,10 @@ class ForEach(View, Generic[C]):
             self._transformation(iterator).render()
 
 class List(View, Generic[C]):
+    """
+    Create a List view that iterates through a list and transforms it, white keeping it within a scrollable container
+    """
+    
     def __init__(self, collection: list[C], 
                  transformation: Callable[[C], View], 
                  gap: Gap = "small", 

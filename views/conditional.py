@@ -4,7 +4,12 @@ import streamlit as st
 from typing import Callable
 
 class Conditional(View):
-    def __init__(self, condition: bool,
+    """
+    Conditionally render a view based on a condition.
+    """
+    
+    def __init__(self, 
+                 condition: bool,
                  if_true: Callable[[], View],
                  if_false: Callable[[], View] | None = None) -> None:
         super().__init__()

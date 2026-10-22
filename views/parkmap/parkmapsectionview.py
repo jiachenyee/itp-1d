@@ -11,6 +11,11 @@ from views.stacks import Group
 from typing import Callable
 
 class ParkMapSectionView(View):
+    """
+    Create the Park Section that contains both the ParkMapView and the ParkMapClickHandler which sits on top.
+
+    This serves as a wrapper for the entire Park Map.
+    """
     def __init__(self, park: Park, on_select: Callable[[Attraction | None], None]) -> None:
         super().__init__()
 

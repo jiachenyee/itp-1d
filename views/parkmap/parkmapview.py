@@ -7,26 +7,57 @@ from models.park import Park
 import streamlit as st
 
 class ParkMapView(View):
+    """
+    Create the Park Map view.
+
+    This View extracts the map from the Park, then renders it using matplotlib.
+    """
     def __init__(self, park: Park):
         super().__init__()
 
         self._park = park
+
+        # Create a variable to store a static version of the park. 
+        # This prevents us from re-computing the map if not needed.
         self._static_map = None
 
     def render(self):
+        # 1. Get the matplotlib figure of the map
         fig = self.get_map()
-                
+
+        # 2. Close the plot
         plt.close(fig)
 
+        # 3. Display it on screen with streamlit's pyplot
         st.pyplot(fig, width=470)
 
-    def set_park(self, park):
-        self._park = park
-
-    def get_park(self):
-        return self._park
-
     def generate_colors(self):
+        """
+        Generate the colours and boundaries for colours used on the map.
+
+        As Matplotlib's colour system is designed for... well, real colour graphs, it handles all colours as gradients.
+        We don't want that.
+        
+        This is how matplotlib is intended to work
+        ```
+        red       blue
+         |---------|
+        ```
+        and your value can happily fall anywhere in that range and have a somewhat red-blue colour.
+
+        But we need only the peak of the colours. Matplotlib defines allows us to define colour boundaries.
+        ```
+             red       blue
+         |---------|---------|...
+        -0.5      1.5       2.5
+        ```
+        This way, when the value is 1.0, it is exactly at the peak of red, and similar for 2.0, it's at the peak of blue.
+
+        Therefore, this function computes the colours, as well as the boundary for each colour.
+        
+        Returns:
+            tuple[str, list[float]]: (colors, boundaries). Boundaries is an array of all the boundary values.
+        """
         selected_attraction = st.session_state.get("selected_attraction", None)
         
         user_location = "#3E62E5"
@@ -52,29 +83,30 @@ class ParkMapView(View):
 
         return (all_colors, boundaries)
 
-    """
-    displays a map of the Park object using matplotlib
-    """
     def get_map(self):
-        # 1. define colors
+        """
+        Displays a map of the Park object using matplotlib
+        """
+
+        # 1. generate colors and boundaries
         colors, boundary = self.generate_colors()
 
-        # 3. define the boundaries -- this just helps with the color rendering
+        # 2. define the boundaries from the generated values
         boundary_norm = BoundaryNorm(
             boundaries=boundary,
             ncolors=len(colors)
         )
 
-        # 4. fetch the data
+        # 3. fetch the data
         data = self._park.get_map_array()
 
-        # 5. create a plot where each cell's size is 10x10
+        # 4. create a plot where each cell's size is 10x10
         fig, ax = plt.subplots(
             figsize=(3, 3),
             dpi=300
         )
 
-        # 6. make the graph with the data, color map, boundary, and origin set to bottom left
+        # 5. make the graph with the data, color map, boundary, and origin set to bottom left
         ax.imshow(
             data,
             cmap=ListedColormap(colors),
@@ -83,6 +115,7 @@ class ParkMapView(View):
             origin="lower"
         )
 
+        # 6. some chart alignment stuff
         fig.subplots_adjust(
             left=0,
             right=1,
@@ -90,7 +123,7 @@ class ParkMapView(View):
             top=1
         )
 
-        # 7. remove the axis / annotations there so it looks like a cohesive map
+        # 7. remove the axis / annotations there so it looks like a cohesive map, rather than a graph
         ax.axis("off")
 
         return fig

@@ -11,24 +11,30 @@ import streamlit as st
 from controllers.park_controller import ParkController
 
 class SidebarView(View):
+    """
+    Create the sidebar view that contains the search bar, sort picker, list of attractions, and if available, the attraction detail view. 
+    """
+
     def __init__(self, park_controller: ParkController) -> None:
         super().__init__()
         self._park_controller = park_controller
 
     def render(self) -> None:
-        """
-        Create sidebar column which contains the search bar, sort picker, and the list of attractions.
-        """
-
+        # 1. Create the search bar
         search_query = st.text_input("Search", type='search', label_visibility="hidden", live=True)
+
+        # 2. Create sort picker
         option = st.selectbox("Sort by", ["Name", "Rating", "Distance"], label_visibility="visible")
 
+        # 3. Filter search results and sort it based on the preferences
         search_results = self._park_controller.filtered_attractions(search_query, sort_option=option)
 
+        # 4. Retrieve the selected attraction from the controller
         selected_attraction = self._park_controller.get_selected_attraction()
 
         total_height = 422.0
 
+        # 5. Create interface
         VStack([
             SidebarAttractionList(total_sidebar_height=total_height, 
                                   search_query=search_query, 

@@ -6,6 +6,10 @@ from streamlit.elements.lib.layout_utils import Width
 import streamlit as st
 
 class Text(View):
+    """
+    Create a primitive text view
+    """
+
     def __init__(self, markdown: str) -> None:
         super().__init__()
 
@@ -15,6 +19,10 @@ class Text(View):
         st.write(self._markdown)
 
 class Divider(View):
+    """
+    Create a primitive divider view
+    """
+
     def __init__(self) -> None:
         super().__init__()
 
@@ -22,6 +30,9 @@ class Divider(View):
         st.divider()
 
 class EmptyView(View):
+    """
+    Create an empty view
+    """
     def __init__(self) -> None:
         super().__init__()
 
@@ -29,6 +40,9 @@ class EmptyView(View):
         pass
 
 class Button(View):
+    """
+    Create a primitive button view
+    """
     def __init__(
         self,
         label: str = "",

@@ -8,6 +8,13 @@ from collections.abc import Sequence
 from streamlit.elements.lib.layout_utils import Width, Gap, VerticalAlignment
 
 class Group(View):
+    """
+    Create a container wrapper that allows you to supply a key
+    
+    Think of this as just creating a div.
+
+    It takes in a sequence of views and places it in the div.
+    """
     def __init__(self, contents: Sequence[View], key: str | None = None) -> None:
         super().__init__()
 
@@ -20,6 +27,10 @@ class Group(View):
                 view.render()
 
 class HStack(View):
+    """
+    Create a horizontal stack view.
+    """
+
     def __init__(self, 
                  contents: Sequence[View], 
                  columns: list[float] | None = None, 
@@ -45,6 +56,9 @@ class HStack(View):
                     self._contents[i].render()
 
 class VStack(View):
+    """
+    Create a vertical stack view
+    """
     def __init__(self, contents: Sequence[View], gap: Gap = "small", height: Width = "content") -> None:
         super().__init__()
 

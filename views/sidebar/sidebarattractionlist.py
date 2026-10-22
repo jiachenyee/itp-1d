@@ -12,6 +12,20 @@ from models.attraction import Attraction
 from typing import Callable
 
 class SidebarAttractionList(View):
+    """
+    Create the sidebar attraction list that contains the sidebar attraction buttons.
+    
+    Also handle an empty state if there are no available options.
+
+    ## Interface
+    ```
+    if len(search_results) == 0:
+        Text: no results for...
+    else:
+        List of search_results, for each item, use SidebarAttractionView
+    ```
+    """
+
     def __init__(self, total_sidebar_height: float, 
                  search_query: str, 
                  selected_attraction: Attraction | None, 

@@ -14,6 +14,20 @@ from views.queue.queueview import QueueView
 from models.attraction import Attraction
 
 class SidebarAttractionDetailView(View):
+    """
+    Create the attraction detail view for the sidebar. 
+    This is the view that shows the details of each attraction when it is selected.
+
+    ## Interface
+    ```
+    SidebarTitleView: Attraction Name           X
+    Text: Attraction Description
+    ---
+    RatingsDisplay
+    QueueView
+    ```
+    """
+
     def __init__(self, 
                  total_height: float, 
                  selected_attraction: Attraction | None, 
