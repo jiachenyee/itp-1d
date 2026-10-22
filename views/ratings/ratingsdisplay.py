@@ -11,6 +11,16 @@ from views.conditional import *
 from views.rawview import *
 
 class RatingsDisplay(View):
+    """
+    Displays the ratings title, shows the ratings stars counter, and a submit button if a rating is set.
+
+    ```
+    Rating: 3.5 / 5
+    ⭐️⭐️⭐️⭐️⭐️
+    if attraction_rating != None:
+        Button("submit rating")
+    ```
+    """
     def __init__(self, attraction: Attraction, controller: ParkController) -> None:
         super().__init__()
 

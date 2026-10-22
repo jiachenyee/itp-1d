@@ -24,11 +24,11 @@ class ParkMapSectionView(View):
         }
         """)
 
-    def render(self) -> None:
-        Group(key="park_wrap", contents=[
+    def make(self):
+        return Group(key="park_wrap", contents=[
             ParkMapView(park=self._park),
             ParkMapClickHandler(park=self._park, 
                                 on_select=self._on_select)
-        ]).render()
+        ])
 
     

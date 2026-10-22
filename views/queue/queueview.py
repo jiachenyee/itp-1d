@@ -16,11 +16,11 @@ class QueueView(View):
 
         self._attraction = attraction
 
-    def render(self) -> None:
+    def make(self):
         queue: AttractionQueue = self._attraction.get_queue()
         queue_length = len(queue.get_active_tickets())
 
-        VStack([
+        return VStack([
             Divider(),
             Text("**queue**"),
             Text(f"there {"are" if queue_length != 1 else "is"} {queue_length} in queue."),
@@ -28,4 +28,4 @@ class QueueView(View):
                 JoinQueueButton(attraction=self._attraction),
                 QueueStatusButton(attraction=self._attraction)
             ])
-        ]).render()
+        ])
