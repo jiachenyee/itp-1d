@@ -14,6 +14,15 @@ class Group(View):
     Think of this as just creating a div.
 
     It takes in a sequence of views and places it in the div.
+
+    Example:
+    ```
+    body = Group(key="my_key", contents=[
+        Text("hello")
+    ])
+
+    body.render()
+    ```
     """
     def __init__(self, contents: Sequence[View], key: str | None = None) -> None:
         super().__init__()
@@ -29,6 +38,24 @@ class Group(View):
 class HStack(View):
     """
     Create a horizontal stack view.
+
+    Example:
+
+    The example below creates a bunch of texts, beside one another.
+
+    ```
+    body = HStack(gap="xxsmall", contents=[
+        Text("here"), 
+        Text("are"),
+        Text("some"),
+        Text("really"),
+        Text("really"),
+        Text("close"),
+        Text("text")
+    ])
+
+    body.render()
+    ```
     """
 
     def __init__(self, 
@@ -58,6 +85,23 @@ class HStack(View):
 class VStack(View):
     """
     Create a vertical stack view
+
+    Example:
+
+    The example below creates a bunch of texts, one atop another.
+    ```
+    body = VStack(gap="xxlarge", contents=[
+        Text("here"), 
+        Text("are"),
+        Text("some"),
+        Text("really"),
+        Text("really"),
+        Text("far"),
+        Text("text")
+    ])
+
+    body.render()
+    ```
     """
     def __init__(self, contents: Sequence[View], gap: Gap = "small", height: Width = "content") -> None:
         super().__init__()

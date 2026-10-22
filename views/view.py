@@ -5,17 +5,26 @@ import streamlit as st
 class View(ABC):
     """
     View template used by every single view.
+
+    Do not use this View directly. This is meant as an interface for other Views to inherit.
     """
 
     def render(self) -> None:
         """
         Renders the contents of the view using Streamlit.
+
+        Either the make() or render() method must be implemented in a given View.
         """
         self.make().render()
 
     def make(self) -> View:
         """
-        Should be overwritten if a View representation is available
+        Create a `View` for the given view.
+
+        This function should be overwritten if a `View` representation is available, for readability, whenever possible, use make() instead of render().
+
+        Raises:
+            NotImplementedError: If neither make() nor render() are implemented.
         """
         raise NotImplementedError("Subclass must implement make() or render()")
 
