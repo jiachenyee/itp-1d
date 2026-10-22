@@ -10,6 +10,7 @@ class MapImporter:
 
     This method is cached to prevent it from needing to re-run every time Streamlit refreshes the interface.
     """
+    
     @staticmethod
     @st.cache_data
     def load_park() -> Park:

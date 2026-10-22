@@ -26,16 +26,16 @@ class SidebarAttractionDetailView(View):
         self._on_dismiss = on_dismiss
         self._controller = controller
 
-    def render(self) -> None:
-        if self._attraction == None: return
-        
-        VStack(height=int(self._total_height * 0.7), 
-               gap="xxsmall", 
-               contents=[
-                   SidebarTitleView(self._attraction.get_name(), 
-                                    on_dismiss=self._on_dismiss),
-                   Text(f"{self._attraction.get_description()}"),
-                   Divider(),
-                   RatingsDisplay(self._attraction, controller=self._controller),
-                   QueueView(self._attraction)
-               ]).render()
+    def make(self):
+        if self._attraction == None: return EmptyView()
+
+        return VStack(height=int(self._total_height * 0.7), 
+                      gap="xxsmall", 
+                      contents=[
+                          SidebarTitleView(self._attraction.get_name(), 
+                                           on_dismiss=self._on_dismiss),
+                          Text(f"{self._attraction.get_description()}"),
+                          Divider(),
+                          RatingsDisplay(self._attraction, controller=self._controller),
+                          QueueView(self._attraction)
+                ])

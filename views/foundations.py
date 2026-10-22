@@ -21,6 +21,13 @@ class Divider(View):
     def render(self) -> None:
         st.divider()
 
+class EmptyView(View):
+    def __init__(self) -> None:
+        super().__init__()
+
+    def render(self) -> None:
+        pass
+
 class Button(View):
     def __init__(
         self,

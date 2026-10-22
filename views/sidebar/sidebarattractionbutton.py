@@ -14,7 +14,7 @@ class SidebarAttractionButton(View):
 
         self._on_select = on_select
 
-    def render(self):
+    def make(self):
         """
         Create each individual attraction button in the attractions list in the sidebar.
         """
@@ -42,10 +42,10 @@ class SidebarAttractionButton(View):
         """)
 
         # 4. Create the button!
-        Button(self._attraction.get_name(),
-               type="primary", 
-               icon=self._attraction.get_emoji(), 
-               use_container_width=True, 
-               on_click=self._on_select, 
-               args=(self._attraction,True,), 
-               key=key).render()
+        return Button(self._attraction.get_name(),
+                      type="primary", 
+                      icon=self._attraction.get_emoji(), 
+                      use_container_width=True, 
+                      on_click=self._on_select, 
+                      args=(self._attraction,True,), 
+                      key=key)

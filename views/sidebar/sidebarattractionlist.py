@@ -27,8 +27,8 @@ class SidebarAttractionList(View):
 
         self._on_select = on_select
 
-    def render(self) -> None:
-        VStack(gap="xxsmall", height=self._height, contents=[
+    def make(self):
+        return VStack(gap="xxsmall", height=self._height, contents=[
             Conditional(len(self._search_results) == 0,
                         if_true=lambda:Text(f"🔍\n\n**no results for \"{self._search_query}\"**\n\ncheck the spelling or try a new search."),
                         if_false=lambda:List(collection=self._search_results, 
@@ -36,4 +36,4 @@ class SidebarAttractionList(View):
                                                                                                   selected_attraction=self._selected_attraction,
                                                                                                   on_select=self._on_select))
                         )
-        ]).render()
+        ])
