@@ -177,3 +177,6 @@ class Park:
 
         if content_at_point < 200:
             self.set_user_position(final_position)
+
+        (x, y) = final_position
+        print(f"{{\"x\": {x}, \"y\": {y}}}, ", sep="")
