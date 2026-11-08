@@ -173,9 +173,45 @@ class Park:
         if not(0 <= final_position[0] < self._columns and 0 <= final_position[1] < self._rows):
             return
 
-        content_at_point = self._get_static_map()[final_position[1]][final_position[0]]
+        current_position = (user_x, user_y)
+        pathway_cells = set(
+            self.get_all_coordinates_for_region(self._pathways)
+        )
 
-        if content_at_point < 200:
+        # Find whether the player is currently within an attraction.
+        current_attraction = next(
+            (
+                attraction
+                for attraction in self._attractions
+                if (
+                    current_position == attraction.get_entry_point()
+                    or current_position in set(attraction.fill())
+                )
+            ),
+            None,
+        )
+
+        if current_attraction is None:
+            # Outside an attraction, movement is limited to paths and entry points.
+            can_move = final_position in pathway_cells or any(
+                final_position == attraction.get_entry_point()
+                for attraction in self._attractions
+            )
+        else:
+            # Inside an attraction, allow movement within its filled area.
+            attraction_cells = set(current_attraction.fill())
+            attraction_cells.difference_update(
+    current_attraction.get_perimeter_coordinates()
+)
+            attraction_cells.add(current_attraction.get_entry_point())
+            at_entry_point = current_position == current_attraction.get_entry_point()
+            can_move = final_position in attraction_cells
+
+            # Leave the attraction by stepping from its entry point onto a path.
+            if at_entry_point and final_position in pathway_cells:
+                can_move = True
+            
+        if can_move:
             self.set_user_position(final_position)
 
         (x, y) = final_position

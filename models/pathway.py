@@ -16,10 +16,6 @@ class Pathway(Region):
             filled_path += (self._interpolate_coordinates(first_point,next_point))[0:-1]
         filled_path.append(self.pathway[-1])
         return filled_path
-            
-            
-        
-        
 
     @staticmethod
     def from_json(json: list):
@@ -33,7 +29,4 @@ class Pathway(Region):
 
         return Pathway(pathway)
 
-        
 
-    
-    
