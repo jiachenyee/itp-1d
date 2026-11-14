@@ -24,14 +24,18 @@ class Group(View):
     body.render()
     ```
     """
-    def __init__(self, contents: Sequence[View], key: str | None = None) -> None:
+    def __init__(self, 
+                 contents: Sequence[View], 
+                 key: str | None = None, 
+                 border: bool | None=None) -> None:
         super().__init__()
 
         self._key = key
         self._contents = contents
+        self._border = border
 
     def render(self) -> None:
-        with st.container(key=self._key):
+        with st.container(key=self._key, border=self._border):
             for view in self._contents:
                 view.render()
 

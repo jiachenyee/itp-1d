@@ -1,4 +1,6 @@
 from views.view import View
+from views.stacks import *
+
 from models.attraction import Attraction
 
 from views.foundations import *
