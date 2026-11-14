@@ -36,18 +36,55 @@ class ParkMapClickHandler(View):
         """
         Create click handler for the map.
         """
-    
-        component = st.components.v2.component( # pyright: ignore
-            name="theme_park_click",
-            html="""<div id="area"></div>""",
-            css="""
-            div {
-                width: 470px;
-                height: 470px;
-                background-color: rgba(0,0,0,0);
+        attractions =self._park.get_attractions()
+        
+        # Create HTML for the attractions' emojis
+        html_emoji = """<div id="area">
+        """
+        for i in attractions:
+            html_emoji += f"""<div class="attraction_emoji" id="attraction_{attractions.index(i)}">
+                {i.get_emoji()}
+            </div>
+            """
+        else:
+            html_emoji += """</div>"""
+
+        #Create CSS for the attractions' emojis
+        css_emoji = """div#area {
+            width: 470px;
+            height: 470px;
+            background-color: rgba(0,0,0,0);
+            z-index: 5;
+        }
+        .attraction_emoji {
+            position: absolute;
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+            justify-content: space-evenly;
+            border: 1px solid black;
+            height: 30px;
+            width: 30px;
+        }
+        .attraction {
+                position: absolute;
+                font-size: 20px;
                 z-index: 5;
             }
-            """,
+        """
+        for i in attractions:
+            css_emoji += f"""div#attraction_{attractions.index(i)} {{
+                left: {i.get_center_of_mass()[0]/67*440+4.5}px;
+                top: {((67-i.get_center_of_mass()[1])/67*440)-5}px;
+            }}
+            """
+            print(i.get_center())
+
+        attractions = self._park.get_attractions()
+        component = st.components.v2.component( # pyright: ignore
+            name="theme_park_click",
+            html=html_emoji,
+            css=css_emoji,
             js="""
             export default function ({ parentElement, setStateValue }) {
                 const area = parentElement.querySelector("#area");
@@ -55,8 +92,8 @@ class ParkMapClickHandler(View):
                 const onClick = (e) => {
                     const rect = area.getBoundingClientRect();
                     setStateValue("click", {
-                        x: (e.clientX - rect.left) * 670 / 470 - 15,
-                        y: ((rect.height - (e.clientY - rect.top)) * 670 / 470) - 15,  // flipped, 0,0 bottom-left
+                        x: (e.clientX - rect.left) * 680 / 470 - 15,
+                        y: ((rect.height - (e.clientY - rect.top)) * 680 / 470 - 15),  // flipped, 0,0 bottom-left
                     });
                 };
     
@@ -73,7 +110,7 @@ class ParkMapClickHandler(View):
     
             click_data = st.session_state["theme_park_click"]["click"] if "theme_park_click" in st.session_state and "click" in st.session_state["theme_park_click"] else None
             if click_data:
-                user_click_position = (click_data["x"]//10, click_data["y"]//10)
+                user_click_position = (click_data["x"]/10, click_data["y"]/10)
                 self._park.set_user_click_position(user_click_position)
                 content_at_point = self._park._get_static_map()[int(user_click_position[1])][int(user_click_position[0])]
     

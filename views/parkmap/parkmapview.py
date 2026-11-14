@@ -58,7 +58,7 @@ class ParkMapView(View):
         
         user_location = "#3E62E5"
         field = "#C7E9B0" if selected_attraction is None else "#6E8361"
-        pathways = "#FDC97CD6"
+        pathways = "#637559"
         selected_pathways = "#FF9F10D5"
         black = "#000000"
 

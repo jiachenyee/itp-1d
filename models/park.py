@@ -62,8 +62,12 @@ class Park:
         
         # 2. create a 2d array of zeros the size of the park (rows and columns)
         data = np.zeros((self._rows, self._columns), dtype=int)
+        
+        # 3. for all the pathways, 
+        for coord in self.get_all_coordinates_for_region(self._pathways):
+            data[coord[1]][coord[0]] = 1
     
-        # 3. for all the attractions, set the value at its coordinates to their number
+        # 4. for all the attractions, set the value at its coordinates to their number
         for (index, attraction) in enumerate(self._attractions):
             fill_coordinates = attraction.fill()
             perimeter_coordinates = attraction.get_perimeter_coordinates()
@@ -73,9 +77,6 @@ class Park:
             for coord in perimeter_coordinates:
                 data[coord[1]][coord[0]] = 200 + index
     
-        # 4. repeat for pathways
-        for coord in self.get_all_coordinates_for_region(self._pathways):
-            data[coord[1]][coord[0]] = 1
 
         # 5. assign the static map to the cache
         self._static_map = data

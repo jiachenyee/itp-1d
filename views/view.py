@@ -17,7 +17,7 @@ class View(ABC):
         """
         self.make().render()
 
-    def make(self) -> View:
+    def make(self) -> 'View':
         """
         Create a `View` for the given view.
 

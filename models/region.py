@@ -252,3 +252,23 @@ class Region:
         average_y = sum(all_vertices_y_values) / len(self._region_polygon_vertices)
 
         return (average_x + self._coordinate_space_origin[0], average_y + self._coordinate_space_origin[1])
+
+    def get_center_of_mass(self):
+        """
+        Get the center of mass of the region.
+
+        Returns:
+            tuple[float, float]: The (x, y) coordinates of the center of mass of the region.
+        """
+        all_coordinates = self.fill()
+
+        if not all_coordinates:
+            raise ValueError("Cannot compute center of mass for an empty region.")
+
+        all_x = list(map(lambda coord: coord[0], all_coordinates))
+        all_y = list(map(lambda coord: coord[1], all_coordinates))
+
+        center_of_mass_x = sum(all_x) / len(all_x)
+        center_of_mass_y = sum(all_y) / len(all_y)
+
+        return (center_of_mass_x, center_of_mass_y)
