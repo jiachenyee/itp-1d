@@ -9,6 +9,7 @@ from views.parkmap.parkmapview import ParkMapView
 from views.stacks import Group
 
 from typing import Callable
+from controllers.park_controller import ParkController
 
 class ParkMapSectionView(View):
     """
@@ -16,10 +17,16 @@ class ParkMapSectionView(View):
 
     This serves as a wrapper for the entire Park Map.
     """
-    def __init__(self, park: Park, on_select: Callable[[Attraction | None], None]) -> None:
+    def __init__(
+        self,
+        park: Park,
+        controller: ParkController,
+        on_select: Callable[[Attraction | None], None],
+    ) -> None:
         super().__init__()
 
         self._park = park
+        self._controller = controller
         self._on_select = on_select
 
         self.inject_css("""
@@ -31,7 +38,7 @@ class ParkMapSectionView(View):
 
     def make(self):
         return Group(key="park_wrap", contents=[
-            ParkMapView(park=self._park),
+            ParkMapView(park=self._park, controller=self._controller),
             ParkMapClickHandler(park=self._park, 
                                 on_select=self._on_select)
         ])

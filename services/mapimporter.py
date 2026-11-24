@@ -54,7 +54,7 @@ class MapImporter:
                 # 1.1. If successful, load it as a JSON dictionary
                 data = json.load(file)
         # 2. If not, and the file is not found
-        except FileNotFoundError:
+        except FileNotFoundError:   
             # 2.1. Load the map_template.json file
             with open("map_template.json", "r", encoding="utf-8") as file:
                 data = json.load(file)

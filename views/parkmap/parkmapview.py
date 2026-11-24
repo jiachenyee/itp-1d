@@ -3,6 +3,7 @@ from matplotlib.colors import ListedColormap, BoundaryNorm
 
 from views.view import View
 from models.park import Park
+from controllers.park_controller import ParkController
 
 import streamlit as st
 
@@ -12,10 +13,11 @@ class ParkMapView(View):
 
     This View extracts the map from the Park, then renders it using matplotlib.
     """
-    def __init__(self, park: Park):
+    def __init__(self, park: Park, controller: ParkController):
         super().__init__()
 
         self._park = park
+        self._controller = controller
 
     def render(self):
         # 1. Get the matplotlib figure of the map
@@ -56,9 +58,9 @@ class ParkMapView(View):
         """
         selected_attraction = st.session_state.get("selected_attraction", None)
         
-        user_location = "#3E62E5"
+        user_location = "#0000ff" 
         field = "#C7E9B0" if selected_attraction is None else "#6E8361"
-        pathways = "#FDC97CD6"
+        pathways = "#FDC97CD5" if selected_attraction is None else "#82663CD4"
         selected_pathways = "#FF9F10D5"
         black = "#000000"
 
@@ -95,6 +97,12 @@ class ParkMapView(View):
 
         # 3. fetch the data
         data = self._park.get_map_array()
+
+        # Mark the route on pathway cells only. Value 2 already has the
+        # selected-pathway highlight color in generate_colors().
+        for x, y in self._controller.get_navigation_path():
+            if data[y][x] == 1:
+                data[y][x] = 2
 
         # 4. create a plot where each cell's size is 10x10
         fig, ax = plt.subplots(
