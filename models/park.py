@@ -46,7 +46,7 @@ class Park:
     """
     def get_map_array(self):
         # 1. get the static version of the map - these are elements that wont change as the park progresses
-        data = self._get_static_map()
+        data = self._get_static_map().copy()
 
         # 2. place the user!
         (user_x, user_y) = self.get_user_position()

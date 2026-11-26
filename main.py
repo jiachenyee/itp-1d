@@ -11,12 +11,14 @@ from views.sidebar.sidebarview import SidebarView
 
 from controllers.park_controller import ParkController
 
+
 class App:
     def __init__(self):
         self.inject_global_styles()
 
         self._park = mapimporter.MapImporter.load_park()
         st.session_state.park_controller = ParkController(park=self._park)
+        controller = st.session_state.park_controller
 
         body = VStack(gap="small", contents=[
             Text("""
@@ -27,6 +29,7 @@ class App:
                    gap="small", 
                    contents=[
                        ParkMapSectionView(park=self._park, 
+                                          controller = controller,
                                           on_select=st.session_state.park_controller.set_selected_attraction),
                        SidebarView(park_controller=st.session_state.park_controller)
                    ]),
