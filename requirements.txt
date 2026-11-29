@@ -1,3 +1,4 @@
 streamlit==1.65.0
 watchdog==6.0.0
 matplotlib==3.11.2
+streamlit_image_coordinates==0.4.1
