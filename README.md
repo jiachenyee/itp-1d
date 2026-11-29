@@ -1,4 +1,9 @@
-# itp 1d project
+# itp 1d project 
+
+## team (SC06 - 7)
+- Yee Jia Chen (1011748)       
+- Ghosh Pratik (1011823)       
+- Karina Tara Hemanda (1011610)
 
 ## setup
 1. create virtual env

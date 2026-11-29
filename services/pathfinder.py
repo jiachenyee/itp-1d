@@ -1,3 +1,11 @@
+# +-------------------------------+
+# | SC06 - 7                      |
+# +-------------------------------+
+# | Yee Jia Chen (1011748)        |
+# | Ghosh Pratik (1011823)        |
+# | Karina Tara Hemanda (1011610) |
+# +-------------------------------+
+
 from heapq import heappop, heappush
 
 Coordinate = tuple[int, int]

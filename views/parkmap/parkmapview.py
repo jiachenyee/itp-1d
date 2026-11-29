@@ -1,3 +1,11 @@
+# +-------------------------------+
+# | SC06 - 7                      |
+# +-------------------------------+
+# | Yee Jia Chen (1011748)        |
+# | Ghosh Pratik (1011823)        |
+# | Karina Tara Hemanda (1011610) |
+# +-------------------------------+
+
 import matplotlib.pyplot as plt
 from matplotlib.colors import ListedColormap, BoundaryNorm
 

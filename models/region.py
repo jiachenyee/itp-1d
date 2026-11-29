@@ -1,3 +1,11 @@
+# +-------------------------------+
+# | SC06 - 7                      |
+# +-------------------------------+
+# | Yee Jia Chen (1011748)        |
+# | Ghosh Pratik (1011823)        |
+# | Karina Tara Hemanda (1011610) |
+# +-------------------------------+
+
 class Region:
     def __init__(self,
                  region_polygon_vertices: list[tuple[int, int]], 
