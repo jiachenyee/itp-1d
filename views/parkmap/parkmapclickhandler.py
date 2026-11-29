@@ -135,7 +135,7 @@ map_size = 470
 map_cell = 67
 map_padding = 15
 map_usable_size = map_size - 2 * map_padding
-cell_size = map_usable_size / map_cell      # same scale your emoji placement uses
+cell_size = map_usable_size / map_cell
 
 class ParkMapClickHandler(View):
     """
@@ -154,6 +154,7 @@ class ParkMapClickHandler(View):
         self._on_select = on_select
         self._show_hitboxes = show_hitboxes
 
+        # Makes it so that it is an overlay on top of the map and emojis, not below them
         self.inject_css("""
             .st-key-park_overlay {
                 position: absolute;
@@ -187,13 +188,6 @@ class ParkMapClickHandler(View):
 
         # Create HTML for the attractions' emojis
         html_emoji = """<div id="area">"""
-        for i in attractions:
-            html_emoji += f"""<div class="attraction_emoji" id="attraction_{attractions.index(i)}">
-                {i.get_emoji()}
-            </div>
-            """
-        else:
-            html_emoji += """</div>"""
 
         # Create CSS for the attractions' emojis
         css_emoji = """div#area {
@@ -219,26 +213,41 @@ class ParkMapClickHandler(View):
             z-index: 5;
         }
         """
+
         for i in attractions:
+            # Create a div for each attraction's emoji
+            html_emoji += f"""<div class="attraction_emoji" id="attraction_{attractions.index(i)}">
+                {i.get_emoji()}
+            </div>
+            """
+
+            # Create CSS for each attraction's emoji position, center of mass of the attraction
             css_emoji += f"""div#attraction_{attractions.index(i)} {{
                 left: {((i.get_center_of_mass()[0]+0.7)/map_cell)*map_usable_size}px;
                 top: {((map_cell-i.get_center_of_mass()[1])/map_cell*map_usable_size)-5}px;
             }}
             """
+        else:
+            html_emoji += """</div>""" # Close the div for the area
 
-        component = st.components.v2.component(  # pyright: ignore
+        # Emoji layer as a component (same as previous but without the JS)
+        component = st.components.v2.component(
             name="theme_park_emojis",
             html=html_emoji,
             css=css_emoji,
         )
         component(key="theme_park_emojis")
 
+    # Creating the click handler
     def _create_click_image(self) -> Image.Image:
         """
         Create the transparent image that sits on top of the map.
         """
+
+        # New Image, transparent, RGBA, 470x470
         img = Image.new("RGBA", (map_size, map_size), (0, 0, 0, 0))
 
+        # Debugging: draw hitboxes for each attraction and pathway, so you can see what is being clicked on
         if self._show_hitboxes:
             draw = ImageDraw.Draw(img)
             static_map = self._park._get_static_map()
@@ -249,15 +258,19 @@ class ParkMapClickHandler(View):
                     content = static_map[cell_y][cell_x]
                     if content < 100:
                         continue
+                    # Only two colours: Inside and border
                     r, g, b = colors[content//100-1]
                     left = cell_x * cell_size + map_padding
                     right = (cell_x + 1) * cell_size + map_padding
+
                     # y is flipped (0,0 is bottom-left on the map)
                     top = (map_cell - (cell_y + 1)) * cell_size + map_padding
                     bottom = (map_cell - cell_y) * cell_size + map_padding
+                    
+                    # Draw a rectangle for the hitbox, with some transparency
                     draw.rectangle(
                         [left, top, right, bottom],
-                        fill=(r, g, b, 90),
+                        fill=(r, g, b, 67),
                         outline=(r, g, b, 200),
                     )
         return img
@@ -266,6 +279,8 @@ class ParkMapClickHandler(View):
         """
         Create click handler for the map.
         """
+
+        # Using streamlit_image_coordinates to get the click coordinates on the image
         click_data = streamlit_image_coordinates(
             self._create_click_image(),
             width=map_size,
@@ -273,6 +288,7 @@ class ParkMapClickHandler(View):
             key="theme_park_click",
         )
 
+        # If the user clicks outside the image, click_data will be None
         if not click_data:
             return None
 
@@ -283,28 +299,32 @@ class ParkMapClickHandler(View):
 
         self._on_click(click_data)
 
+
     def _on_click(self, click_data: dict):
         """
         Handle incoming clicks, determine the location of click, and set it to the selected_attraction.
         """
-        # Same maths as your old JS (y flipped so 0,0 is bottom-left)
-        # Convert from the displayed image size to our 470px layout first
-        px = click_data["x"] * map_size / click_data["width"]
-        py = click_data["y"] * map_size / click_data["height"]
+
+        # Convert from the displayed image size to 470px layout
+        position_x = click_data["x"] * map_size / click_data["width"]
+        position_y = click_data["y"] * map_size / click_data["height"]
 
         # Exact inverse of the hitbox/emoji mapping (y flipped, 0,0 bottom-left)
-        cell_x = (px - map_padding) / cell_size
-        cell_y = map_cell - (py - map_padding) / cell_size
+        cell_x = (position_x - map_padding) / cell_size
+        cell_y = map_cell - (position_y - map_padding) / cell_size
 
+        # If the click is outside the map, select None
         user_click_position = (cell_x, cell_y)
         static_map = self._park._get_static_map()
         if not (0 <= cell_x < len(static_map[0]) and 0 <= cell_y < len(static_map)):
             self._on_select(None)
             return
 
+        # Set the user click position in the park model, so that the map can display the user's location
         self._park.set_user_click_position(user_click_position)
         content_at_point = static_map[int(cell_y)][int(cell_x)]
 
+        # Select the attraction based on the content of the static map at the clicked cell. If it's not an attraction, select None.
         selected_attraction = self._park.get_attractions()[(content_at_point - 100) % 100] if content_at_point >= 100 else None
         self._on_select(selected_attraction if selected_attraction else None)
         st.rerun()  # so the rest of the page sees the new selection
