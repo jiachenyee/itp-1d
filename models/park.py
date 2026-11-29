@@ -135,7 +135,9 @@ class Park:
         try:
             return st.session_state["user_position"]
         except KeyError:
-            return ((self._columns // 2), 0)
+            default_position = (self._columns // 2, 0)
+            st.session_state["user_position"] = default_position
+            return default_position
 
     def set_user_position(self, position: tuple[int, int]):
         """
