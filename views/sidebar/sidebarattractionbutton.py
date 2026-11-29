@@ -50,7 +50,16 @@ class SidebarAttractionButton(View):
         """)
 
         # 4. Create the button!
-        return Button(self._attraction.get_name(),
+        sort_option = st.session_state.get("sort_option")
+        if sort_option == "Rating":
+            attraction_label = f"{self._attraction.get_name()}, {self._attraction.get_rating()}⭐"
+        elif sort_option == "Distance":
+            user_position = st.session_state.get("user_position")
+            attraction_label = f"{self._attraction.get_name()}, {round(self._attraction.distance_to(user_position),2)}km"
+        else:
+            attraction_label = f"{self._attraction.get_name()}"
+
+        return Button(attraction_label,
                       type="primary", 
                       icon=self._attraction.get_emoji(), 
                       use_container_width=True, 
