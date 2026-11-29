@@ -55,7 +55,7 @@ class ParkController:
         Returns:
             list[Attraction]: A list of attractions matching the search query.
         """
-        
+        st.session_state["sort_option"] = sort_option
         attractions = []
         if search_query == "":
             attractions = self._park._attractions
@@ -63,7 +63,6 @@ class ParkController:
             for attraction in self._park._attractions:
                 if attraction.case_insensitive_contains(search_query):
                     attractions.append(attraction)
-            print(sort_option)
         if sort_option == "Rating":
             return sorted(attractions, key=lambda x: x.get_rating(), reverse=True)
         elif sort_option == "Distance":
